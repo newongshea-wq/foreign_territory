@@ -24,7 +24,10 @@ func _ready() -> void:
 	monitoring = true
 	var collision := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
-	circle.radius = 7.0 if hostile else 6.0
+	circle.radius = 6.0
+
+	if hostile:
+		circle.radius = 10.5 if GameData.is_hard_mode() else 8.75
 	collision.shape = circle
 	add_child(collision)
 	body_entered.connect(_on_body_entered)

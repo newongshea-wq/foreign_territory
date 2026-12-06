@@ -124,10 +124,10 @@ func _buy_upgrade(upgrade_id: String) -> void:
 
 
 # creates a consistently sized label for the menu
-func _add_label(parent: Node, value: String, size: int) -> void:
+func _add_label(parent: Node, value: String, font_size: int) -> void:
 	var label := Label.new()
 	label.text = value
-	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_font_size_override("font_size", font_size)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	parent.add_child(label)
 
@@ -165,16 +165,33 @@ func _build_custom(layout: VBoxContainer) -> void:
 	_custom_toggle(options, "Player invincibility", "invincible")
 	_custom_toggle(options, "Predictive shooting", "predict")
 	_custom_toggle(options, "Ranged stop-and-shoot (>10 melee)", "stop")
-	_custom_toggle(options, "Charger special attack", "charger")
-	_custom_number(options, "Charge speed", "charge_speed", 50, 2000, 25)
-	_custom_number(options, "Charge preparation (s)", "prepare", 0.1, 5, 0.1)
-	_custom_toggle(options, "Sniper special attack", "sniper")
-	_custom_toggle(options, "Sniper tracks player while aiming", "tracking")
-	_custom_number(options, "Sniper bullet speed", "bullet_speed", 50, 2500, 25)
-	_custom_number(options, "Sniper aim time (s)", "aim", 0.1, 5, 0.1)
+	_custom_toggle(options, "Hound special attack", "charger")
+	_custom_number(options, "Hound charge speed", "charge_speed", 50, 2000, 25)
+	_custom_number(options, "Hound charge preparation (s)", "prepare", 0.1, 5, 0.1)
+	_custom_toggle(options, "Hunter special attack", "sniper")
+	_custom_toggle(options, "Hunter tracks player while aiming", "tracking")
+	_custom_number(options, "Hunter bullet speed", "bullet_speed", 50, 2500, 25)
+	_custom_number(options, "Hunter aim time (s)", "aim", 0.1, 5, 0.1)
 	for key in ["melee", "ranged", "charger_count", "sniper_count", "boss"]:
-		_custom_number(options, str(key).capitalize() + " count", key, 0, 50, 1)
+		_custom_number(options, ("Hound" if key == "charger_count" else ("Hunter" if key == "sniper_count" else str(key).capitalize())) + " count", key, 0, 50, 1)
 	_custom_number(options, "Starting floor", "floor", 1, 10, 1)
+	_custom_toggle(options, "Groundskeeper dash", "grounds_dash")
+	_custom_toggle(options, "Groundskeeper slash", "grounds_slash")
+	_custom_toggle(options, "Groundskeeper poison", "grounds_poison")
+	_custom_toggle(options, "Rat King rat summons", "rat_summon")
+	_custom_toggle(options, "Rat King poison", "rat_poison")
+	_custom_toggle(options, "Scarecrow teleport", "scare_teleport")
+	_custom_toggle(options, "Scarecrow clones", "scare_clones")
+	_custom_toggle(options, "Scarecrow barrage", "scare_barrage")
+	_custom_toggle(options, "Scarecrow crow summoning", "scare_summon")
+	_custom_toggle(options, "Warden shield", "warden_shield")
+	_custom_toggle(options, "Warden laser", "warden_laser")
+	_custom_toggle(options, "Warden missiles", "warden_missiles")
+	_custom_toggle(options, "ATLAS barrage", "atlas_barrage")
+	_custom_toggle(options, "ATLAS laser", "atlas_laser")
+	_custom_toggle(options, "ATLAS reinforcements", "atlas_summon")
+	_custom_toggle(options, "ATLAS phases", "atlas_phases")
+	_custom_toggle(options, "Boss ranged attacks", "boss_ranged")
 	_add_button(layout, "Start Test", _start_custom)
 	_add_button(layout, "Back", func() -> void:
 		_custom_open = false

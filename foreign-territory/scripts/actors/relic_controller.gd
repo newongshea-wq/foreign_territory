@@ -282,7 +282,7 @@ func _tick_aura() -> void:
 
 # fires a lingering railgun beam through the highest-health target and beyond
 func _fire_piercing_shot() -> void:
-	var target: EnemyActor
+	var target: EnemyActor = null
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as EnemyActor
 		if enemy != null and enemy.is_alive():

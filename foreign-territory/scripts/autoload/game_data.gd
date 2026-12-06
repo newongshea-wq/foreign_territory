@@ -19,6 +19,7 @@ func custom_defaults(hard: bool) -> Dictionary:
 		"prepare": 0.4 if hard else 0.8,
 		"bullet_speed": 900.0 if hard else 600.0,
 		"aim": 0.6 if hard else 1.2,
+		"grounds_dash": true, "grounds_slash": true, "grounds_poison": true, "rat_summon": true, "rat_poison": true, "scare_teleport": true, "scare_clones": true, "scare_barrage": true, "scare_summon": true, "warden_shield": true, "warden_laser": true, "warden_missiles": true, "atlas_barrage": true, "atlas_laser": true, "atlas_summon": true, "atlas_phases": true, "boss_ranged": true,
 		"melee": 5, "ranged": 3, "charger_count": 1, "sniper_count": 1, "boss": 0, "floor": 1}
 
 func setting(key: String, fallback: Variant) -> Variant:

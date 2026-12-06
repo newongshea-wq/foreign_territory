@@ -3,15 +3,6 @@ class_name EnemyActor
 
 signal defeated(enemy: EnemyActor, xp_reward: int, tier: String)
 
-# select sprite scene by enemy type
-# enemies without an entry keep the placeholder circle
-const SPRITE_SCENES := {
-	"feral_dog": "res://scenes/actors/feral_dog.tscn",
-	"archer": "res://scenes/actors/archer.tscn",
-	"irradiated_dog": "res://scenes/actors/feral_dog.tscn",
-	"irradiated_archer": "res://scenes/actors/archer.tscn"
-}
-
 var tier: String = "normal"
 var enemy_kind: String = "melee"
 var enemy_type: String = "melee"
@@ -24,8 +15,6 @@ var xp_reward: int = 5
 var health_component: HealthComponent
 var armor_component: ArmorComponent
 var starts_armored: bool = false
-var sprite: AnimatedSprite2D
-var _action_time: float = 0.0
 var _burn_remaining: float = 0.0
 var _burn_dps: float = 0.0
 var _burn_tick_timer: float = 0.5
@@ -42,6 +31,16 @@ var infection_dps: float = 0.0
 var _infection_tick: float = 0.5
 
 
+# Groundskeeper special attacks (only this boss).
+enum GroundsState { NORMAL, DASH_WARN, DASH, SLASH_WARN, SLASH, POISON_WARN, RECOVER }
+var _grounds_state: GroundsState = GroundsState.NORMAL
+var _grounds_timer: float = 2.0
+var _grounds_direction: Vector2 = Vector2.RIGHT
+var _grounds_hit: bool = false
+var _grounds_next: int = 0
+var _poison_targets: Array[Vector2] = []
+const GroundsPoison = preload("res://scripts/actors/groundskeeper_poison.gd")
+
 # Charger state machine.
 enum ChargerState { APPROACH, PREPARE, CHARGE, RECOVER }
 var _charger_state: ChargerState = ChargerState.APPROACH
@@ -52,10 +51,11 @@ const CHARGER_TRIGGER_RANGE: float = 400.0
 const CHARGER_PREPARE_TIME: float = 0.8
 const CHARGER_HARD_PREPARE_TIME: float = 0.4
 const CHARGER_CHARGE_TIME: float = 0.9
-const CHARGER_RECOVER_TIME: float = 1.0
-const CHARGER_SPEED: float = 600.0
-const CHARGER_HARD_SPEED: float = 800.0
-const CHARGER_HIT_RADIUS: float = 26.0
+const CHARGER_RECOVER_TIME: float = 1.5
+const CHARGER_SPEED: float = 450.0
+const CHARGER_HARD_SPEED: float = 675.0
+const CHARGER_HIT_RADIUS: float = 32.0
+const CHARGER_HARD_HIT_RADIUS: float = 40.0
 
 
 # Sniper state machine.
@@ -63,11 +63,11 @@ enum SniperState { APPROACH, AIM, RECOVER }
 var _sniper_state: SniperState = SniperState.APPROACH
 var _sniper_timer: float = 0.0
 var _sniper_direction: Vector2 = Vector2.RIGHT
-const SNIPER_RANGE: float = 800.0
-const SNIPER_SPEED: float = 900.0
+const SNIPER_RANGE: float = 600.0
+const SNIPER_SPEED: float = 600.0
 const SNIPER_HARD_SPEED: float = 1200.0
-const SNIPER_AIM_TIME: float = 0.6
-const SNIPER_HARD_AIM_TIME: float = 0.3
+const SNIPER_AIM_TIME: float = 1.2
+const SNIPER_HARD_AIM_TIME: float = 0.6
 const SNIPER_COOLDOWN: float = 3.0
 
 
@@ -76,6 +76,10 @@ func configure(kind: String, rank: String, floor_index: int, target: PlayerContr
 	enemy_kind = kind
 	enemy_type = type_id if not type_id.is_empty() else kind
 	enemy_name = display_name if not display_name.is_empty() else kind.capitalize()
+	if kind == "charger" and rank != "boss":
+		enemy_name = "Hound"
+	elif kind == "sniper" and rank != "boss":
+		enemy_name = "Hunter"
 	tier = rank
 	floor_number = floor_index
 	room_number = room_index
@@ -83,6 +87,8 @@ func configure(kind: String, rank: String, floor_index: int, target: PlayerContr
 
 
 # creates the enemy's health and collision setup
+var boss_specials: Node2D
+
 func _ready() -> void:
 	add_to_group("enemies")
 	collision_layer = 2
@@ -90,15 +96,12 @@ func _ready() -> void:
 	var collision := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
 	circle.radius = 14.0 if tier == "normal" else (20.0 if tier == "elite" else 32.0)
+	if enemy_type == "rat":
+		circle.radius = 11.0
+	elif enemy_type == "crow":
+		circle.radius = 10.0
 	collision.shape = circle
 	add_child(collision)
-	if SPRITE_SCENES.has(enemy_type):
-		var sprite_scene := load(SPRITE_SCENES[enemy_type]) as PackedScene
-		if sprite_scene != null:
-			sprite = sprite_scene.instantiate() as AnimatedSprite2D
-			if sprite != null:
-				add_child(sprite)
-				sprite.play("idle")
 	var floor_depth := float(maxi(0, floor_number - 1))
 	var room_depth := float(maxi(0, room_number - 1))
 	var health_scale := pow(2.4, floor_depth) * pow(1.45, room_depth)
@@ -119,6 +122,13 @@ func _ready() -> void:
 		move_speed *= 1.15
 	elif tier == "boss":
 		move_speed = 92.0 * speed_scale
+	if enemy_type == "rat":
+		start_health *= 0.75
+		move_speed *= 1.2
+	elif enemy_type == "crow":
+		start_health *= 0.5
+		move_speed *= 1.65 if GameData.is_hard_mode() else 1.45
+		contact_damage *= 0.75
 	xp_reward = 5 + floor_number * 2
 	if tier == "elite":
 		xp_reward *= 4
@@ -139,6 +149,11 @@ func _ready() -> void:
 		var initial_delay := 0.9 if tier == "normal" else 0.35
 		_attack_timer = maxf(0.15, initial_delay * pow(0.6, floor_depth))
 
+	if tier == "boss" and enemy_type in ["rat_king", "scarecrow", "warden", "atlas"]:
+		boss_specials = load("res://scripts/actors/boss_specials.gd").new()
+		boss_specials.set("boss", self)
+		boss_specials.z_index = 2
+		add_child(boss_specials)
 
 # Counts living melee enemies chasing the player.
 func _count_chasing_enemies() -> int:
@@ -189,7 +204,6 @@ func _get_predictive_direction(projectile_speed: float = 255.0, aim_delay: float
 # approaches the player with reduced speed nearby until enemy AI is replaced
 func _physics_process(delta: float) -> void:
 	_crit_flash_time = maxf(0.0, _crit_flash_time - delta)
-	_action_time = maxf(0.0, _action_time - delta)
 	_tick_burn(delta)
 	_tick_infection(delta)
 	weak_point_time = maxf(0.0, weak_point_time - delta)
@@ -199,8 +213,20 @@ func _physics_process(delta: float) -> void:
 	_pull_time = maxf(0.0, _pull_time - delta)
 	var to_player := player.global_position - global_position
 	var distance := to_player.length()
+	if tier == "boss" and enemy_type == "groundskeeper":
+		if _process_groundskeeper(delta, to_player, distance):
+			queue_redraw()
+			return
+	if is_instance_valid(boss_specials) and bool(boss_specials.call("update_attack", delta)):
+		velocity = Vector2.ZERO
+		queue_redraw()
+		return
 	var desired_range := 215.0 if enemy_kind == "ranged" or tier == "boss" else 20.0
 	var approach_speed := move_speed
+	if tier == "boss" and enemy_type == "rat_king":
+		approach_speed *= 1.6 if GameData.is_hard_mode() else 1.2
+	if tier == "boss" and enemy_type == "atlas" and bool(GameData.setting("atlas_phases", true)) and health_component.health / health_component.max_health <= 0.3:
+		approach_speed *= 1.5 if GameData.is_hard_mode() else 1.25
 	if enemy_kind == "melee" and tier != "boss":
 		approach_speed *= clampf((distance - desired_range) / 85.0, 0.0, 1.0)
 	
@@ -230,26 +256,150 @@ func _physics_process(delta: float) -> void:
 	_attack_timer -= delta
 	if _attack_timer <= 0.0:
 		if enemy_kind == "ranged" or tier == "boss":
-			if distance <= 370.0:
+			if distance <= 370.0 and (tier != "boss" or bool(GameData.setting("boss_ranged", true))):
+				var bullet_speed: float = 255.0
+				if GameData.is_hard_mode():
+					bullet_speed *= 1.4 if tier == "elite" else 1.3
 				if bool(GameData.setting("predict", GameData.is_hard_mode())):
 					# Hard: predict where the player is moving.
-					_fire_projectile(_get_predictive_direction())
+					_fire_projectile(_get_predictive_direction(bullet_speed), bullet_speed)
 				else:
 					# Easy: original aiming behavior.
-					_fire_projectile(to_player.normalized())
-				_play_once("attack")
+					_fire_projectile(to_player.normalized(), bullet_speed)
 				var base_cooldown := 1.7 if tier == "normal" else (0.9 if tier == "elite" else 0.7)
 				_attack_timer = maxf(0.35, base_cooldown * pow(0.82, float(floor_number - 1)))
+				
+				if GameData.is_hard_mode():
+					_attack_timer /= 1.5
 		elif distance <= 35.0:
 			player.take_damage(contact_damage)
-			_play_once("attack")
 			_attack_timer = maxf(0.5, 0.9 * pow(0.93, float(floor_number - 1)))
-	if sprite != null:
-		sprite.flip_h = to_player.x < 0.0
-		if _action_time <= 0.0:
-			sprite.play("walk" if velocity.length() > 1.0 else "idle")
 	queue_redraw()
 
+
+# Returns true while a special attack owns movement; normal ranged AI otherwise.
+func _process_groundskeeper(delta: float, to_player: Vector2, distance: float) -> bool:
+	var hard := GameData.is_hard_mode()
+	_grounds_timer -= delta
+	velocity = Vector2.ZERO
+	match _grounds_state:
+		GroundsState.NORMAL:
+			if distance <= 110.0 and bool(GameData.setting("grounds_slash", true)):
+				_grounds_state = GroundsState.SLASH_WARN
+				_grounds_timer = 0.4 if hard else 0.7
+				_grounds_direction = to_player.normalized() if distance > 0.01 else Vector2.RIGHT
+			elif _grounds_timer > 0.0:
+				return false
+			elif bool(GameData.setting("grounds_dash", true)) and (_grounds_next % 2 == 0 or not bool(GameData.setting("grounds_poison", true))):
+				_grounds_state = GroundsState.DASH_WARN
+				_grounds_timer = 0.3 if hard else 0.95
+				_grounds_direction = to_player.normalized()
+				_grounds_next += 1
+			elif bool(GameData.setting("grounds_poison", true)):
+				_grounds_state = GroundsState.POISON_WARN
+				_grounds_timer = 0.6 if hard else 1.0
+				var bounds := player.arena_bounds.grow(-70.0 if hard else -55.0)
+				_poison_targets.clear()
+				var center := player.position.clamp(bounds.position, bounds.end)
+				_poison_targets.append(center)
+				if hard:
+					# Choose two distinct nearby positions, favoring separation.
+					for j in range(2):
+						var best := center
+						var best_score := -1.0
+						for i in range(16):
+							var candidate := (center + Vector2.from_angle(float(i) * TAU / 16.0) * 140.0).clamp(bounds.position, bounds.end)
+							var score := INF
+							for existing in _poison_targets:
+								score = minf(score, candidate.distance_to(existing))
+							if score > best_score:
+								best_score = score
+								best = candidate
+						_poison_targets.append(best)
+				_grounds_next += 1
+			else:
+				return false
+		GroundsState.DASH_WARN:
+			if _grounds_timer <= 0.0:
+				_grounds_state = GroundsState.DASH
+				_grounds_timer = 0.85
+				_grounds_hit = false
+				AudioManager.play_sfx("charger_dash", -6.0)
+		GroundsState.DASH:
+			var previous := global_position
+			velocity = _grounds_direction * (900.0 if hard else 450.0)
+			move_and_slide()
+			var bounds := player.arena_bounds.grow(-32.0)
+			var clamped := position.clamp(bounds.position, bounds.end)
+			var hit_x := not is_equal_approx(position.x, clamped.x)
+			var hit_y := not is_equal_approx(position.y, clamped.y)
+			position = clamped
+			if hit_x and hit_y:
+				_grounds_direction = (bounds.get_center() - position).normalized()
+			elif hit_x:
+				var sy := _grounds_direction.y
+				if absf(sy) < 0.01:
+					sy = bounds.get_center().y - position.y
+				_grounds_direction = Vector2(0.0, 1.0 if sy >= 0.0 else -1.0)
+			elif hit_y:
+				var sx := _grounds_direction.x
+				if absf(sx) < 0.01:
+					sx = bounds.get_center().x - position.x
+				_grounds_direction = Vector2(1.0 if sx >= 0.0 else -1.0, 0.0)
+			if not _grounds_hit:
+				var closest := Geometry2D.get_closest_point_to_segment(player.global_position, previous, global_position)
+				var hit_radius: float = 60.0 if hard else 50.0
+				if closest.distance_to(player.global_position) <= hit_radius:
+					player.take_damage(contact_damage * 2.5)
+					_grounds_hit = true
+			if _grounds_timer <= 0.0:
+				_grounds_recover()
+		GroundsState.SLASH_WARN:
+			if _grounds_timer <= 0.0:
+				if distance <= 110.0 and (distance < 0.01 or _grounds_direction.dot(to_player.normalized()) >= cos(deg_to_rad(60.0))):
+					player.take_damage(contact_damage * 2.0)
+				_grounds_state = GroundsState.SLASH
+				_grounds_timer = 0.18
+		GroundsState.SLASH:
+			if _grounds_timer <= 0.0:
+				_grounds_recover()
+		GroundsState.POISON_WARN:
+			if _grounds_timer <= 0.0:
+				for target_position in _poison_targets:
+					var blob := GroundsPoison.new()
+					blob.target = player
+					blob.boss = self
+					blob.damage = contact_damage * 0.5
+					blob.lifetime = 8.0 if hard else 6.0
+					blob.radius = 70.0 if hard else 55.0
+					get_parent().add_child(blob)
+					blob.position = target_position
+				_grounds_recover()
+		GroundsState.RECOVER:
+			if _grounds_timer <= 0.0:
+				_grounds_state = GroundsState.NORMAL
+				_grounds_timer = 2.0 if hard else 3.0
+	return true
+
+func _grounds_recover() -> void:
+	_grounds_state = GroundsState.RECOVER
+	_grounds_timer = 0.65
+	velocity = Vector2.ZERO
+
+func _draw_groundskeeper() -> void:
+	if _grounds_state == GroundsState.DASH_WARN:
+		draw_line(Vector2.ZERO, _grounds_direction * (765.0 if GameData.is_hard_mode() else 382.5), Color(1.0, 0.2, 0.1, 0.35), 64.0)
+	elif _grounds_state == GroundsState.SLASH_WARN or _grounds_state == GroundsState.SLASH:
+		var points := PackedVector2Array([Vector2.ZERO])
+		for i in range(25):
+			points.append(Vector2.from_angle(_grounds_direction.angle() + deg_to_rad(-60.0 + 120.0 * float(i) / 24.0)) * 110.0)
+		draw_colored_polygon(points, Color(1.0, 0.65, 0.2, 0.75 if _grounds_state == GroundsState.SLASH else 0.3))
+	elif _grounds_state == GroundsState.POISON_WARN:
+		var radius := 70.0 if GameData.is_hard_mode() else 55.0
+		for target_position in _poison_targets:
+			var center := target_position - position
+			draw_circle(center, radius, Color(0.4, 1.0, 0.1, 0.2))
+			draw_arc(center, radius, 0.0, TAU, 48, Color(0.5, 1.0, 0.2), 2.0)
 
 # Runs charger movement separately from regular melee/ranged AI.
 func _process_charger(delta: float, to_player: Vector2, distance: float) -> void:
@@ -331,7 +481,9 @@ func _process_charger(delta: float, to_player: Vector2, distance: float) -> void
 		var closest := Geometry2D.get_closest_point_to_segment(
 			player.global_position, previous_position, global_position
 		)
-		if closest.distance_to(player.global_position) <= CHARGER_HIT_RADIUS:
+		var hit_radius := CHARGER_HARD_HIT_RADIUS if GameData.is_hard_mode() else CHARGER_HIT_RADIUS
+
+		if closest.distance_to(player.global_position) <= hit_radius:
 			player.take_damage(contact_damage * 2.0)
 			_charge_hit_player = true
 
@@ -356,7 +508,7 @@ func _process_sniper(delta: float, to_player: Vector2, distance: float) -> void:
 				var bullet_speed: float = float(GameData.setting("bullet_speed", SNIPER_HARD_SPEED if GameData.is_hard_mode() else SNIPER_SPEED))
 				_fire_projectile(_sniper_direction, bullet_speed, 3.0)
 				_sniper_state = SniperState.RECOVER
-				_sniper_timer = SNIPER_COOLDOWN
+				_sniper_timer = 1.8 if GameData.is_hard_mode() else SNIPER_COOLDOWN
 		SniperState.RECOVER:
 			if distance > SNIPER_RANGE:
 				velocity = to_player.normalized() * move_speed
@@ -367,23 +519,10 @@ func _process_sniper(delta: float, to_player: Vector2, distance: float) -> void:
 	move_and_slide()
 
 
-# plays attack or hurt once, then lets walk/idle take over again
-func _play_once(animation_name: String) -> void:
-	if sprite == null or not is_alive() or not sprite.sprite_frames.has_animation(animation_name):
-		return
-	var fps := sprite.sprite_frames.get_animation_speed(animation_name)
-	if fps <= 0.0:
-		return
-	sprite.play(animation_name)
-	sprite.frame = 0
-	sprite.frame_progress = 0.0
-	_action_time = float(sprite.sprite_frames.get_frame_count(animation_name)) / fps
-
-
 # draws an enemy body, health bar, and type label with distinct elite and boss colors
 func _draw() -> void:
-	if not is_alive():
-		return
+	if tier == "boss" and enemy_type == "groundskeeper":
+		_draw_groundskeeper()
 	var color := Color(0.95, 0.45, 0.37)
 	var radius := 14.0
 	if enemy_kind == "ranged":
@@ -404,10 +543,16 @@ func _draw() -> void:
 		color = Color(1.0, 0.15, 0.12)
 	if enemy_kind == "sniper" and _sniper_state == SniperState.AIM:
 		draw_line(Vector2.ZERO, _sniper_direction * SNIPER_RANGE, Color(1.0, 0.15, 0.15, 0.85), 2.0)
-	if sprite == null:
-		draw_circle(Vector2.ZERO, radius, color)
-	elif tier != "normal":
-		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 32, color, 2.0)
+	if enemy_type == "rat":
+		radius = 11.0
+		color = Color(0.55, 0.39, 0.28)
+		draw_circle(Vector2(-8, -8), 4.0, color)
+		draw_circle(Vector2(8, -8), 4.0, color)
+	elif enemy_type == "crow":
+		radius = 10.0
+		color = Color(0.25, 0.25, 0.38)
+		draw_colored_polygon(PackedVector2Array([Vector2(-20, -8), Vector2.ZERO, Vector2(20, -8), Vector2(0, 9)]), color)
+	draw_circle(Vector2.ZERO, radius, color)
 	if enemy_kind == "sniper":
 		draw_arc(Vector2.ZERO, radius - 3.0, 0.0, TAU, 24, Color(0.2, 0.9, 0.8), 2.0)
 	if enemy_kind == "charger" and _charger_state == ChargerState.PREPARE:
@@ -420,8 +565,7 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, radius + 8.0, 0.0, TAU, 32, Color(1.0, 0.9, 0.25), 2.0)
 	if infection_time > 0.0:
 		draw_circle(Vector2(0.0, 6.0), 5.0, Color(0.35, 1.0, 0.45))
-	if sprite == null:
-		draw_circle(Vector2(0.0, -4.0), 4.0, Color(0.22, 0.1, 0.2))
+	draw_circle(Vector2(0.0, -4.0), 4.0, Color(0.22, 0.1, 0.2))
 	if armor_component != null and armor_component.armor > 0.0:
 		var armor_ratio := armor_component.armor / armor_component.max_armor
 		draw_rect(Rect2(-22.0, -radius - 23.0, 44.0 * armor_ratio, 5.0), Color(0.3, 0.8, 1.0))
@@ -469,6 +613,8 @@ func _fire_projectile(direction: Vector2, speed: float = 255.0, damage_multiplie
 func take_damage(amount: float, is_critical: bool = false, attacker: PlayerController = null, trigger_relics: bool = true, energy_hit: bool = false, direct_hit: bool = false) -> void:
 	if not bool(GameData.setting("attacks", true)):
 		return
+	if is_instance_valid(boss_specials) and float(boss_specials.get("shield")) > 0.0:
+		return
 	if amount <= 0.0 or not is_alive():
 		return
 	if (trigger_relics or direct_hit) and attacker != null and weak_point_time > 0.0:
@@ -482,8 +628,6 @@ func take_damage(amount: float, is_critical: bool = false, attacker: PlayerContr
 		remaining = armor_component.absorb_damage(amount, armor_multiplier)
 	_show_damage_feedback(remaining, is_critical)
 	health_component.take_damage(remaining)
-	if is_alive() and _action_time <= 0.0:
-		_play_once("hurt")
 	if not is_alive() and energy_hit and attacker != null and attacker.relic_controller != null:
 		attacker.relic_controller.on_energy_kill(global_position)
 	if trigger_relics and attacker != null and attacker.relic_controller != null:
@@ -550,24 +694,15 @@ func is_alive() -> bool:
 	return health_component != null and health_component.health > 0.0
 
 
-# reports the enemy's reward values, plays the death animation if it has a sprite, then removes it
+# reports the enemy's reward values and removes it from the level
 func _on_died() -> void:
+	if is_instance_valid(boss_specials):
+		boss_specials.call("clear_summons")
 	remove_from_group("enemies")
 	if is_instance_valid(player) and player.relic_controller != null:
 		player.relic_controller.on_enemy_defeated(self)
 	defeated.emit(self, xp_reward, tier)
-	velocity = Vector2.ZERO
-	set_physics_process(false)
-	set_deferred("collision_layer", 0)
-	set_deferred("collision_mask", 0)
-	queue_redraw()
-	if sprite == null or not sprite.sprite_frames.has_animation("death"):
-		queue_free()
-		return
-	sprite.animation_finished.connect(queue_free, CONNECT_ONE_SHOT)
-	sprite.play("death")
-	sprite.frame = 0
-	sprite.frame_progress = 0.0
+	queue_free()
 
 
 # marks the enemy for one amplified direct hit

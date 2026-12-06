@@ -9,7 +9,7 @@ const ENEMY_POOLS = [
 	{
 		"normal": [
 			{"id": "feral_dog", "name": "Feral Dog", "kind": "melee"},
-			{"id": "archer", "name": "Archer", "kind": "ranged"},
+			{"id": "mailbot", "name": "Mailbot", "kind": "ranged"},
 		],
 		"boss": {"id": "groundskeeper", "name": "Groundskeeper", "kind": "ranged"},
 	},
@@ -40,7 +40,7 @@ const ENEMY_POOLS = [
 			{"id": "irradiated_roach", "name": "Irradiated Roach", "kind": "melee"},
 			{"id": "security_turret", "name": "Security Turret", "kind": "ranged"},
 			{"id": "irradiated_dog", "name": "Irradiated Dog", "kind": "melee"},
-			{"id": "irradiated_archer", "name": "Irradiated Archer", "kind": "ranged"},
+			{"id": "irradiated_mailbot", "name": "Irradiated Mailbot", "kind": "ranged"},
 			{"id": "irradiated_mole", "name": "Irradiated Mole", "kind": "melee"},
 		],
 		"boss": {"id": "atlas", "name": "ATLAS", "kind": "ranged"},
@@ -147,9 +147,9 @@ static func pick_enemy(floor_number: int, rank: String) -> Dictionary:
 	# Special enemies supplement the existing named floor pools.
 	var special_roll := randf()
 	if floor_number >= 3 and special_roll < 0.15:
-		return {"id": "sniper", "name": "Sniper", "kind": "sniper"}
+		return {"id": "sniper", "name": "Hunter", "kind": "sniper"}
 	if floor_number >= 2 and special_roll < (0.35 if floor_number >= 3 else 0.20):
-		return {"id": "charger", "name": "Charger", "kind": "charger"}
+		return {"id": "charger", "name": "Hound", "kind": "charger"}
 	var normal_pool: Array = pool["normal"]
 	var kind := "ranged" if randf() < 0.35 else "melee"
 	var choices: Array[Dictionary] = []
