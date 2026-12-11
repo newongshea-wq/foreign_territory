@@ -13,7 +13,7 @@ With limited equipment and no easy way home, the player must survive by salvagin
  
 - [Web-playable version of our game](https://itch.io/)
 - [Trailer](https://youtube.com/)
-- [Press Kit](https://dopresskit.com/)
+- [Press Kit](https://app.notion.com/p/ForeignTerritory-Press-Kit-56c8032671b48287910301d916588ce9?source=copy_link)
 - [Proposal](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing)
 
 ## Gameplay Explanation
@@ -130,17 +130,32 @@ I worked with Leonardo to develop the checkerboard grid tilemaps and artistic st
 I am claiming Developed in Versioning and Team Development because of my art and asset integration into the shared repository while keeping up with changing gameplay mechanics. I worked on a seperate 'game-assets' branch and consistently merged 'main' into it to coordinate and solve conflicts with other teammates.
 
 #### Technical Approach
- 
+
+As the technical artist, I was responsible for managing files that other teammates depended on to develop the visual aspects of the project, such as most of the scenes, 'enemy.gd', 'game_hud.gd', and the asset folders. Initially, I made a few errors when merging into 'main' because I've never dealt with branches before. However, I got more comfortable with Git workflows overtime and learned to be more careful with merging.
+
+To avoid any conflicts on 'main', I followed a procedure to merge 'main' into 'game-assets' first, test the project on Godot, and merge it back to 'main'. I also made regular commits and pull requests throughout the project to make sure that other teammates can review my changes, and I updated my branch as soon as I made significant changes to files.
+
 #### Development and Iteration
+
+I ran into some issues related to the configuration of tiles in the level scenes when merging, and it was difficult to find the root of the problem when Github does not display .tscn files very well. To resolve this, I made sure to always close Godot before merging or fixing scene files, and I always commit to ensure that my work wouldn't be lost.
+
+Updating from 'main' and merging branches also gave me the opportunity to check the work of other teammates. At one point, there was a [duplicate project folder](https://github.com/newongshea-wq/foreign_territory/commit/1a76240bcb1ec2db4279b3444ffe166e7b19745f) that could disrupt our entire project, so I made sure to remove it as fast as possible. Merging branches also allowed me to playtest the changes that other teammates made and control the assets around these changes.
  
 #### Testing and Evaluation
+
+After each merge from 'main' or another teammate's branch, I tested the project by running the game, playing through the rooms, and making sure that the player/enemies are interacting correctly. I also made sure to check the Debugger's Errors tab for any errors that I might've not caught, and playtested with my friends to get another pair of eyes for the project. For any visual bugs or glitches, I located the files that may have conflicted with another teammate's work and resolved the issues to ensure that the game was visually consistent.
  
 #### Your Contribution
+
+I was responsible for managing my 'game-assets' branch, merges into 'main' or other branches, and fixes related to merge conflicts and bugs. I also managed my pull requests and communicated to my teammates about important changes that I made
+
+I used Claude to explain the best merge workflow for Github Desktop and to help explain any issues related to scene merges.
  
 #### Supporting Evidence
  
-- [Link] - Description of what this demonstrates.
- 
+- [Merge branch 'main' into game-assets](https://github.com/newongshea-wq/foreign_territory/commit/22087687ae62fa81500f5d5f10cda4b293219bf4) - Description of what this demonstrates.
+ - [mistake on duplicating file](https://github.com/newongshea-wq/foreign_territory/commit/1a76240bcb1ec2db4279b3444ffe166e7b19745f) - 
+ - [Implementing mob assets after merging](https://github.com/newongshea-wq/foreign_territory/commit/336a4a4d175405bf192013d706e8f1ee71d5c842) - 
 ## Team Member 2
  
 ### Main Role
