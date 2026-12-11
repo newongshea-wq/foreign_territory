@@ -12,9 +12,9 @@ With limited equipment and no easy way home, the player must survive by salvagin
 ## Project Resources
  
 - [Web-playable version of our game](https://midnightnixs.itch.io/foreign-territory)
-- [Trailer](https://youtu.be/vVIDZzZ7h5w)
+- [Trailer](https://www.youtube.com/watch?v=vVIDZzZ7h5w)
 - [Press Kit](https://app.notion.com/p/ForeignTerritory-Press-Kit-56c8032671b48287910301d916588ce9?source=copy_link)
-- [Proposal](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing)
+- [Proposal](https://docs.google.com/document/d/1zNerCjyT2BCe7K0iUATEweij3GEUXgYMAHrn7VlxhLo/edit?usp=sharing)
 
 ## Gameplay Explanation
  
@@ -121,7 +121,7 @@ I worked with Leonardo to develop the checkerboard grid tilemaps and artistic st
  
 ### Competency Claim: Versioning and Team Development - Developed
  
-**GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
+**GitHub Username:** [paulnguyendesigns](https://github.com/paulnguyendesigns)
 
 **Relevant Game System(s):** Art and asset integration (Git branching and merging), level scenes, player/enemy animation and attack integration
  
@@ -159,60 +159,106 @@ I used Claude to explain the best merge workflow for Github Desktop and to help 
 
 ### Competency Claim: Interaction Design - Mastered
  
-**GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
+**GitHub Username:** [paulnguyendesigns](https://github.com/paulnguyendesigns)
 
-**Relevant Game System(s):** Enemy animation, attack telegraphs
+**Relevant Game System(s):** HUD, level design, UI, room exits
  
 #### Claim
+
+I am claiming Mastery in Interaction Design for making significant adjustments to the HUD and UI, laying out the structure for 'level.template.tscn' and room scenes, and adjusting room exits to enhance the user experience. I also made sure that the pixel art and text stayed consistent for various screen sizes.
  
 #### Technical Approach
- 
+
+##### HUD Changes
+
+Health was previously shown as a bar, but now it is shown as hearts that fill in quarter steps. This way, the health status can be noticeable without reading [LINK: game_hub.gd](foreign-territory/scripts/ui/game_hud.gd). The XP and dash cooldown still uses bars, but they have short labels next to them so players are aware of the information that is laid out in front of them.
+
+<img width="703" height="413" alt="Screenshot 2026-12-11 at 12 14 02 PM" src="https://github.com/user-attachments/assets/e60ea2b9-74e9-4f4e-b69d-af9ae4a15690" />
+
+<img width="703" height="394" alt="Screenshot 2026-12-11 at 12 14 22 PM" src="https://github.com/user-attachments/assets/26d4b60e-3f1d-4b1d-b2c0-14adcac69666" />
+
+
+##### UI Changes
+
+The game has been visually improved to implement the assets from **Ninja Adventure - Asset Pack**, which includes the UI, skill icons, and enemy drops. Each reward card includes a skill icon from 'skill_icons.png', which splits the sprite sheet into squares and can be retrieved as a pair value. The UI assets include the theme and font, which is placed in 'main_theme.tres' and 'ui_font.tres'. These resource files are applied to the whole game, and I've adjusted specific texts and frames many times to make the game more visually pleasing.
+
+<img width="613" height="342" alt="Screenshot 2026-12-11 at 12 10 10 PM" src="https://github.com/user-attachments/assets/cc317fc8-fd01-4b50-85fb-ed4b85bbcd8a" /> 
+
+<img width="613" height="351" alt="Screenshot 2026-12-11 at 12 13 06 PM" src="https://github.com/user-attachments/assets/0cf60f37-b7e3-4dc3-b0af-b229bae8d654" />
+
+<img width="420" height="416" alt="Screenshot 2026-12-11 at 12 14 36 PM" src="https://github.com/user-attachments/assets/e99e8c39-3939-4ff7-a47c-bbf8902d38e8" />
+
+<img width="613" height="416" alt="Screenshot 2026-12-11 at 12 14 55 PM" src="https://github.com/user-attachments/assets/46910679-fc20-472a-adbc-6b0676a9d72b" />
+
+<img width="1192" height="495" alt="Screenshot 2026-12-11 at 12 39 06 PM" src="https://github.com/user-attachments/assets/ec09cd53-4c05-4eb1-a5d4-28fc808df05a" />
+
+I've also added major changes to 'level_template.tscn', which includes the use of inherited scenes and guides to create the levels. The entire map is built in 'level_template.tscn', and each room inherits from this scene tree so that the background and details look the same. In every room, the 'BoundsGuide', 'ExitGuide', and 'PlayerSpawn' nodes shift according to the position of the room in the map. The room exits also use an animated portal with a closed, red state to indicate the room's clear status. After leaving the room, the gates close to lock the player within the next room.
+
+Additionally, the UI, HUD, and menus use ZOOMS and font sizes in multiple of 9 to make the pixels more clear. The font is also given a black border to make some of the text easier to read.
+
 #### Development and Iteration
- 
+
+Adjusting the HUD and UI took a lot of trial and error to create a visually pleasing game. Similarly to web development, a lot of adjustments have to be made to get the right frames, palettes, and font sizes to avoid creating a messy screen. In particular, the hearts and reward icons took a lot of time to implement, as they had unique sprite sheets that needed to be implemented in a specific way.
+
+Decorating the room exits also took some time because I wanted to implement different portal colors to indicate whether a room was cleared. I would have loved to design different room exits for each room, but under the time constraints of the final project, I chose the portals because they looked visually appealing.
+
 #### Testing and Evaluation
+
+I verified each visual design implementation by playing the game and putting myself in the shoes of a new player. I made sure that I could see the HUD during gameplay, that the skills icons match the actual upgrade/augmentation, and that the room exit states can be easily understood. I also asked my other teammates to play the game without telling them about the changes to see if their gameplay experience actually improved.
  
 #### Your Contribution
+
+I integrated all of the HUD, UI, portal, drops, icons, and tile art into the game. I also build the first 'level_template.tscn' and floor 1 rooms, and integrated them into 'main.tscn'. Most of the UI and art assets came from free resources listed in the asset credits, but I created the checkerboard tileset and brick wall pattern.
+
+Our Gameplay Systems Programmer set up the UI and 'level_template.tscn' placeholders, but I eventually replaced them with assets.
+
+I used Claude to help find where specific UI elements and to ask how to use .tres files. I also asked it to create a rough implementation for the health hearts, given the asset that I used.
  
 #### Supporting Evidence
  
-- [Link] - Description of what this demonstrates.
+- [Implemented 3 rooms + UI assets](https://github.com/newongshea-wq/foreign_territory/commit/5cf2593ee8934488b3d690cbf0a7a07878a2f1a4) - Details the implementation of the rooms and main UI assets
+- [UI Zoom](https://github.com/newongshea-wq/foreign_territory/commit/3a6019a36380adfbb71249c15b18fd5fa2d05a09) - Shows the addition of ZOOMS for UI
+- [Changes to enemies, skills UI, and projectiles](https://github.com/newongshea-wq/foreign_territory/commit/d4aa4f964066befd9e02bd00c2eab608ec87ab39) - Integration of skill icons for upgrades/augmentations
 
-### Competency Claim: Interaction Design - Mastered
+### Competency Claim: Evaluation and Iteration - Mastered
  
-**GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
+**GitHub Username:** [paulnguyendesigns](https://github.com/paulnguyendesigns)
 
-**Relevant Game System(s):** 
+**Relevant Game System(s):** Enemy animations, attack telegraphs
  
 #### Claim
+
+I am claiming Mastery in Evaluation and Iteration for playtesting enemy animations and interactions. I made many small tweaks that affected animations and attacks to make the gameplay smoother and fairer for the player.
  
 #### Technical Approach
+
+To improve the quality of the game, I would often run through the game campaign and list out small details that affected the player gameplay. For example:
+- Players could not see when the Charger would start charging towards the player.
+- The Executioner's axes were delayed in comparison to the attack animation.
+- Enemy attacks kept getting cancelled because of animation cutoffs.
+
+To improve these bugs, I considered adjusting the animations so that the enemies would act relative to their attack mechanics. This also meant that I would need to change parts of the code in 'enemy.gd' to fit the animations better.
  
 #### Development and Iteration
+
+During the first few runs with sprites and animations, the hurt animation played every time an enemy was hit. For some enemies, the hurt animation would cancel their attack animation, which was visible with the Executioner, Mages, and ArchMage. To combat this problem, I adjusted the animation for the Executioner to remove the axe during their last few frames and start the animation earlier, and added cooldowns so that the hurt animation won't continuously activate during gameplay. This also improved the visual presentation of the attack mechanics because you can see the enemy without their animations interfering with each other.
+
+I added a new feature to the charger, which is a 'prepare' animation before charging. This  allows the player to finally react to the charger and dodge its attacks on time. I created the 'prepare' animation by using the first two frames in one of their attacks, which makes them look like they are about to jump and charge towards the player.
  
 #### Testing and Evaluation
  
-#### Your Contribution
- 
-#### Supporting Evidence
- 
-- [Link] - Description of what this demonstrates.
+ I checked the new implementations by replaying the same situation during battle, where the player is attacking the ranged mobs while they are throwing projectiles. The hurt animation still plays every 2 seconds, but it no longer affects the attack animation and throwing projectiles. The Executioner, Mage, and ArchMage can now freely attack without being interrupted. The Executioner also throws the axe in time relative to its animation.
 
-### Competency Claim: Interaction Design - Mastered
- 
-**GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
+ The charge also has a clear warning now because of the 'prepare' animation. I was able to dodge the charges in time instead of getting hit and losing a lot of damage. Some of my friends also playtested the charger, and they also like the new feature because they can finally dodge the chargers as well.
 
-**Relevant Game System(s):** 
- 
-#### Claim
- 
-#### Technical Approach
- 
-#### Development and Iteration
- 
-#### Testing and Evaluation
- 
 #### Your Contribution
- 
+
+ I integrated the enemy sprites and animations that are included in the asset credits section of the README.md file, including the Charger's 'prepare' animation (which comes from one of their attacks), and the new attack animation for the Executioner.
+
+ The original enemy AI in 'enemy.gd' was written by our AI and Behavior Designer.
+
+ I used Claude to help find the files responsible for these issues and draft the pseudocode for the changes. I was then able to implement these changes in the correct files.
+
 #### Supporting Evidence
  
 - [Link] - Description of what this demonstrates.
@@ -638,3 +684,226 @@ I designed and implemented the token system, minion registration, hidden state g
 - [Hidden guard in take_damage](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/actors/enemy.gd#L684-L685) - Relics vs. burrowed enemies.
 - [Separation](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/enemies/enemy_brain.gd#L266-L282) - Soft push between enemies.
 - [Spawn with packs](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/systems/wave_director.gd#L161-L196) - Registry lookup, pack math, boss slot reserved.
+
+## Leonardo Redivo
+ 
+### Main Role - Level and World Designer
+
+As a Level and World Designer, I created the rooms and levels used throughout the game. My position also entailed working closely with our Technical Artist, Paul, to create assets to be used in the levels.
+ 
+### Sub-Role - Player Onboarding and Tutorial Design
+
+I helped create messages to guide the player with controls and gameplay systems and design the HUD interface which the player interacts with.
+ 
+### Contributions outside of roles
+
+Outside of my role, I helped on the creation and implementation of assets for player and enemy projectiles. I, along with the entire team, also contributed to the design of the HUD and the player menu.
+ 
+### Joint contributions
+
+I worked alongside Paul Nguyen, our technical artist, on the creation and iteration of level scenes and assets for world design.
+
+I worked alongside Kevin Jia, our AI and Behavior designer, on tutorial and world narrative design, as well as HUD and player menu.
+
+ 
+### Competency Claim: Versioning and Team Development - Developed
+ 
+**GitHub Username:** [leoredivo](https://github.com/leoredivo)
+**Relevant Game System(s):** Git, Communication, Versioning
+
+#### Claim
+
+I am claiming Developed on Versioning and Team Development as I worked with git throughout the entire length of the project to synchronize and coordinate progress and changes with my teammates. I have created a separate branched 'level-design' and have both merged changes to and from it to update the project and keep the version I was working on up to date. 
+
+#### Technical Approach
+
+Since my work was mostly aesthetic, it didn't directly conflict with the rest of the game, of which my teammates were working on, so most of my work was done in a branch that was isolated from other changes. Then, once my changes were ready to be shared with my teammates, I would push them to the branch, update the branch to the latest version of the game, and merge it with the main branch.
+
+#### Development and Iteration
+
+Over the course of the project, I utilized git to share my work and receive feedback from my teammates on the scenes for the level design. I used git as a tool to help the iterative process of creating scenes for the rooms in the levels.
+
+#### Testing and Evaluation
+
+I attempted to only commit and push changes that had already been tested, or resolved conflicts, however, there were times where changes had unexpected behavior. Two examples are when I pushed a conflict I thought was resolved and when I had to add collision to one of the assets of a level. In both cases, I had to push a commit to fix the issues.
+ 
+#### Your Contribution
+
+I have extensive experience with git and GitHub throughout both my Undergrad and Graduate School, therefore I was able to utilize the tool without any assistance from team members.
+
+#### Supporting Evidence
+ 
+- [First Commit](https://github.com/newongshea-wq/foreign_territory/commit/729ff249f489aa22557e82ec4193ac548fc6e492) - The first level I designed and showed my groupmates. Note, the commit was done much after I received feedback, since the level was originally shared in a discord call instead of via git
+- [Fixing Conflict Error](https://github.com/newongshea-wq/foreign_territory/commit/c76e7b964d7248dd4ea6626a69710d649eb2ea7f) - The previous commit had conflicts that were poorly resolved, so in this commit I fixed the conflict errors.
+- [Merge](https://github.com/newongshea-wq/foreign_territory/commit/15daecfed077674fdf45bcb0db7c868c6ce5727a) - Merging main into my branch to update my stale local repository.
+
+### Competency Claim: Interaction Design - Mastered
+ 
+**GitHub Username:** [leoredivo](https://github.com/leoredivo)
+
+**Relevant Game System(s):** Level Design, Attack Animation
+ 
+#### Claim
+
+I claim Mastery on Interaction Design based on my work on designing scenes for the levels, as well as my small contribution to tutorial design and projectile animation. The levels are how we set up the environment and world building for the game, and one of the ways to show the player's progress through the narrative. I am claiming to be able to create pixel-art assets and to be able to build a scene with said assets to create a game level. I am also claiming to have mastery over Godot's scene building tools and over LibreSprite's asset creation tools.
+ 
+#### Technical Approach
+
+ To create each scene, which was what each room that the game took place in was, we decided to create one scene as a template, where all room scenes inherit that template, and create all rooms in a level in that template. This way, there is continuity between rooms and it makes it simple to edit rooms, since one edit in this template affects all rooms automatically. 
+#### Development and Iteration
+
+First we needed a base prototype from which to start designing the level and the other aesthetic decisions from. Before we even started on working on the level, my group had a meeting where we discussed the theme of each level and where each level would take place. Originally, we decided to go with a suburban first level, where our protagonist would be placed in a city's suburbs. However, our technical artist was in charge of creating the assets for this level. To parallelize this process, I proceeded to use AI to generate place holder assets and created a scene that would be where one room of the level would take place.
+
+After this was created, I showed my progress in another meeting with my groupmates. We came to a decision that while the scene was a good proof of concept, it needed to contain more empty space for the player model to move in. At this point, Paul had generated the assets, therefore I could take advantage of that and create a scene with the new assets. After creating the new scene and meeting with Paul, we agreed that the scene I had created wasn't utilizing the checkerboard style grass as Paul had originally envisioned. To prevent this from happening again, we traded tasks for a brief period of time. This is when I became in charge of setting projectile and impact assets for the enemies and the player.
+
+The process of setting these projectiles was fairly simple, it only required small code changes to the foreign-territory/scripts/actors/enemy.gd and foreign-territory/scripts/actors/projectile.gd files, and picking a projectile and impact asset from the Pixel Projectiles assets. Once Paul finished implementing level 1, I was able to draw on it to create levels 2 and 3. During this period I also learned how to create assets in LibreSprite to use for the second level rooms. One issue we faced with these rooms was that the collision was not originally set for the walls in the room, allowing the player and enemies to phase through it. Once the collision was set, another problem appeared where enemies would get stuck in the corners of the room. To fix this issue, I chose to remove some of the elements in the scene that were causing the enemies to get stuck.
+#### Testing and Evaluation
+
+Most of the testing for the scenes was done in-game rather then in debug mode, since I needed to test for any shortcomings like phasing, whether or not the player was able to see where the tiles ended, and how the level looked with the respective zoom level. At first, we needed to test a lot of different iterations of the same room with different scales since the Zoom changed based on the assets, however, it also affected the room scene. 
+
+#### Your Contribution
+
+I created and designed the prototype levels and all of the rooms for levels 2 and 3. I received help from Paul for implementing level 1 and teaching me how to use LibreSprite. I used generative AI as a tutorial tool to teach me how to use the Godot Scene editor.
+#### Supporting Evidence
+ 
+-  [First Commit](https://github.com/newongshea-wq/foreign_territory/commit/729ff249f489aa22557e82ec4193ac548fc6e492) - The first level I designed and showed my groupmates. Note, the commit was done much after I received feedback, since the level was originally shared in a discord call instead of via git
+- [Prototype Scene](https://github.com/newongshea-wq/foreign_territory/commit/f132165fd7d9f6483657264a2d437dddadbc1697) - The first room designed with the assets designed by Paul
+- [Projectiles](https://github.com/newongshea-wq/foreign_territory/commit/f66a2dbe65f77aa3dd43ec841c594bac1619166f) - Adding projectiles for first level.
+- [New Levels](https://github.com/newongshea-wq/foreign_territory/commit/465a8ceb8ef8c48bfe65d2a8bba0d4d0cb9272b6) - My work for levels 2 and 3 including new assets.
+- [Fixing Collisions](https://github.com/newongshea-wq/foreign_territory/commit/76ca132f0731ce26c54ae8ea8d8b9ca1736bca66) - Removing elements from the scene to prevent enemies from getting stuck
+
+
+
+### Competency Claim: Evaluation and Iteration - Developed
+ 
+**GitHub Username:** [leoredivo](https://github.com/leoredivo)
+
+**Relevant Game System(s):** Tutorial Design, User Interface
+ 
+#### Claim
+
+I claim Developed on Evaluation and Iteration based on my work on the tutorial messages. The tutorial messages are how the game teaches the player its controls and mechanics while they play, instead of in a separate tutorial level. When I built the first version, my teammates had already added some instructions to the HUD. So, my goal was to either make those instructions more visible or add information that had yet to be added. To do that I took an iterative process where I built different versions and played the game to see how the messages actually behaved, and changed the system to fix them. I was also responsible for gathering feedback during the game festival event on Monday, so I was able to observe player onboarding and what each player struggled with. I am claiming to be able observe and evaluate the information the game is providing a player and change that process so that it is clearer.
+ 
+#### Technical Approach
+
+The tutorial system lives in the HUD. Any part of the game can ask for a message by calling [`show_tutorial()`](https://github.com/newongshea-wq/foreign_territory/blob/main/foreign-territory/scripts/ui/game_hud.gd#L282-L290) with an id, the text, and an optional input action. Messages go into a queue and are shown one at a time for 7 seconds each by [`_show_next_tutorial()`](https://github.com/newongshea-wq/foreign_territory/blob/main/foreign-territory/scripts/ui/game_hud.gd#L294-L303). Messages, so far, appear in three different scenarios: when a player reaches certain rooms, like controls in the starting room; when certain events happen, like when ship parts are dropped; and when certain enemies appear, like bosses. I also made a [`TutorialTrigger`](https://github.com/newongshea-wq/foreign_territory/blob/main/foreign-territory/scripts/world/tutorial_trigger.gd) area that can be placed directly in a room scene in the editor. It shows its message when the player walks into it, which is how the welcome message in [level0](https://github.com/newongshea-wq/foreign_territory/blob/main/foreign-territory/scenes/world_environment/level0.tscn) works.
+
+#### Development and Iteration
+
+My first iteration of the tutorial had four separate messages in the starting room: one for moving, one for dashing, one for switching aim, and one for using the doors. When I played through the game to test it, I noticed three problems. The first problem was that the messages were showing up in the wrong room. Four messages at 7 seconds each meant almost 30 seconds of text. In a normal playthrough, a player would be well into the second room before the all the messages would finish appearing. To fix this I combined these messages into one single message, so the player can receive all of the information quickly. The second problem was that messages were easy to miss since the message box was at the top of the screen. To fix this, I repositioned the box lower so that it is better located for the player. The third problem was that once a player understood a message, it still stayed on screen for its full time, covering part of the game. To fix this, once the player pressed the button the message was about, the message would go away. 
+#### Testing and Evaluation
+
+Most of the testing was done by playing the game from the start of a run, the same way a new player would. I checked that each message appeared in the right room and that it was visible while I was focused on combat. I also checked that it disappeared at the right time. I used the debug key to reset the messages between runs, and the team's debug keys for advancing waves to quickly reach bosses and later rooms to check those messages. I also tested some edge cases like opening a menu while a message was showing, triggering the same message twice, and leaving a room in the middle of a message. One shortcoming is that the message text is written by hand. If the controls were ever changed, the text would need to be updated manually. 
+
+#### Your Contribution
+
+I designed and implemented the tutorial message system, including the message box in the HUD, the message queue, saving which messages were seen, the `TutorialTrigger` area, and the messages themselves. The HUD, save system and enemy code that I added the messages to were written by my groupmates. I used generative AI to help me write the code for the tutorial system, and then tested and revised it myself based on how it played.
+#### Supporting Evidence
+ 
+-  [Tutorial Commit](https://github.com/newongshea-wq/foreign_territory/commit/44d0bd4fb08e3fbdf3c59d04bee91d1c9591da0d) - All of the changes to create the tutorial system.
+
+## Xunye Nian
+ https://github.com/newongshea-wq/foreign_territory.git The branch I worked on is game_sound_procedural_content-design, I uploaded with sound implementation, hard mode, new shooting algorithm, new enemy type, and enemy behavior modifiaction, later new boss ability design, more sounds. 
+### Procedural Content Designer
+    My main responsibility was developing enemy spawning systems, enemy behaviors, difficulty progression, and boss mechanics. I focused on increasing gameplay variety and creating challenging combat encounters through different enemy types and difficulty-dependent behaviors.
+### Audio Programmer
+    My secondary responsibility was implementing the game's audio system, including sound effects for player and enemy abilities, background music, and automatic music transitions between the main menu, regular combat, and boss encounters.
+### Contributions outside of roles.
+    I implemented the testing mode that allowed us to test out the functionality of the enemies.
+### Enemy Behaviors and Enemy type. 
+    I adjusted the enemy spawn algorithm, implemented 2 additional enemy that spawns later in the game
+
+
+### Competency Claim: [Enemy AI, predictive shooting, difficult system, testing mode, sound implementation]
+
+**GitHub Username:xynian-bot**   
+ https://github.com/newongshea-wq/foreign_territory.git
+**Relevant Game System(s):Enemy AI, Predictive Shooting, dashing enemies, enemy skill design, Difficulty System**  
+
+#### Claim
+I am claiming partial competency in Artificial Intelligence through my development of enemy decision-making systems, predictive shooting, and state-based enemy behaviors in Foreign Territory.
+
+I designed and implemented two additional enemy types, the Hound(may have name change)-that dashes toward the player when they are in range, forcing the player to pay more attention to potential quick damage, and the Hunter(may have name change)-a extra long ranged sniping enemy that deals massive damage and have high precision, and expanded the behaviors of existing enemies to create more challenging and diverse combat encounters. 
+
+I also designed some abilities for the bosses, but some didn't make it in to the final version. 
+
+I also Claim competency in sound implementation, I simply downloaded sounds from the internet and added to the game. 
+#### Technical Approach
+
+
+Initially, enemies primarily followed the player or fired projectiles directly toward the player's current position. This made enemy attacks relatively predictable and allowed players to avoid projectiles by continuously moving in circles. 
+
+To address this problem, I implemented predictive shooting using the player's current velocity, distance from the enemy, and projectile speed to estimate the player's future position. This is implemented in the hard mode so player can both experience the difference in enemy AI. 
+
+The estimated projectile travel time is calculated by dividing the distance between the enemy and the player by the projectile speed. The player's velocity is then multiplied by this travel time and a prediction-strength parameter to estimate the target position.
+
+I used different prediction strengths for normal, elite, and boss enemies to provide different levels of accuracy. I also limited the prediction time to prevent excessive prediction at long distances.
+
+Enemy AI: 
+For the Hound(dasher) and Hunter(Arc Mage), I used finite state machines to organize their behaviors:
+
+The dasher approaches the player, prepares its attack, charges toward the player, and enters a recovery period, we once have a problem where the dasher would go out the map, but that was an easy fix by limiting the dasher inside the map and forcing it to move along the wall when dash into it. Hard mode would have a faster dash speed and lesser dash reload time
+
+The Arc Mage approaches its attack range, aims at the player, fires a high-speed projectile, and recovers before attacking again. they would aim at the player for a brief moment from a further distance and lauch a high speed projectile dealing massive damage
+
+Separating these behaviors into states allowed me to control attack timing, movement, and transitions independently.
+
+Difficulty and Game Settings:
+
+I also implemented difficulty-dependent behavior through the game's difficulty system, allowing Hard Mode enemies to have faster attacks, shorter preparation periods, and higher projectile speeds without requiring separate enemy classes.
+
+Relevant code:
+For the predictive attacks I have in enemy.gd, we have made multiple edits so I cant guarantee it would stay in the exact location, but the code is this
+var predicted_position: Vector2 = (
+    player.global_position
+    + player_velocity * travel_time * prediction_strength
+)
+and it would take effect in the hard mode
+if bool(GameData.setting("predict", GameData.is_hard_mode())):
+    _fire_projectile(_get_predictive_direction(bullet_speed), bullet_speed)
+
+Predictive Shooting, enemy.gd, line 275-394, focusing on claculating the potential location of the player in the next few second by the players speed and position. And fire a projectile that will meet the player if they stayed in the same movement style.  
+
+For the Charger, it is located in enemy.gd, the code ranges from 127-140, which is chargers speed, preparation time, hitbox, and cooldown. and on line 341-505, they are responsible for the chargers Ai, direction, charge execution, preventing going out the map, player hit, and animation. But I think the animation is implemented by our art designer. 
+
+For the ArcMage, the code ranges from 143-153, 346-347, and 512-584. 143-153 is responsible for the aiming time, travel speed, and the cooldown of the projectile, it can be modified, 
+
+Enemy Spawning
+I only build on top of this one, someone already has a enemy spawning system so I simply edited to be more reasonable difficulty, ofcourse the easy mode and hard mode have a slightly different spawning ratio. 
+
+For the sound part, I looked up some sites on google that offers free soundtracks to download, I simple searched the ones I could use and implemented in the game, for example the shooting sound would trigger whenever player shoots, and misic would play when player is at certain part of the game eg.main menu, or start game. 
+
+The sound tracks, either MP5 or WAV, it would need to be in a specific folder under audio files. I named it a specific name so the program can find it and run it. In Audio_manager.gd is where I implement the general code for the game, for example main menu music and in game background musics. For the sound effects, I simply implemented whenever that action is performed. 
+
+#### Development and Iteration
+
+We started of with only 1 mode, which is easy mode, only 2 type of common enemy, the ranged and melee, as time progresses we wanted to add more content into the game by adding 2 addition type of enemy that would make things difficult, which is dasher ther that would charge at the player at high speed dealing damage, and arcmage, sniper at the initial implementation, that would aim at the player before making a high speed projectile attack. And still it is too easy to beat, so I added a predictive shooting algorithm that forces the player to constantly make changes to their movement instead of just running in circles, and also increasing the stats of the enemy, this would become the hard mode.
+
+
+I encountered a problem where the dasher would go outside the map when the player is near the wall when it made the dash, its a interesting bug because all other characters cannot go beyond the map border, charger can and it can simply walk back into the map. Its a simple solution, I just added a algorithm where the dasher would continuously moving along side the wall until the dashing duration expires. 
+
+Other problems include background music not playing correctly, so I would have to look through the files and find the code that causes the problem and make a simple adjustment to have it play correctly. 
+
+#### Testing and Evaluation
+
+I know the implementation works when the game runs and the things I implemented appeared in the game. Considering my main role is content design and sound implementation, It worked reasonbly smooth.
+
+For testing I also added a mode in the game where we can pick a certain mob from a level and spawin it in a room, this we we don't have to spend time beating the game until reaching certain level to see if the changes we made take effect. 
+
+I confirmed that both new enemy types could spawn successfully. The testing mode also provides a controlled environment for evaluating the charger's charging behavior, the ArcMage's aiming behavior, and differences between difficulty modes.
+
+One limitation of my predictive shooting implementation is that it assumes the player's current velocity remains approximately constant. Sudden changes in movement direction can therefore cause enemies to miss their predicted targets. This is what I actually wanted, to force the player constantly changing movement to dodge the projectiles, thats the biggest difference between easy and hard mode
+
+Another Problem is where my laptop would experience a huge lagg as I progress in game, but that is the early stage of the game where the room is overwhelmed with mobs, I haven't had that problem in our latest version. 
+
+### Your Contribution
+
+My contribution focused on designing enemy behaviors, determining attack patterns, configuring difficulty-dependent parameters, integrating the behaviors with existing enemy systems, and testing gameplay.
+
+I used existing Godot functionality, including CharacterBody2D, Vector2 calculations, collision detection, and physics processing.
+
+I also used ChatGPT as a programming assistant for pseudo codes and debugging. My responsibilities included changing the enemy behavior, implementing new enemies, sound implementation, and  integrating the changes.
+
+#### Supporting Evidence
+
+In the github repository, under the branch game_sound_procedural_content-design is where I upload the files I changed. in the first upload I implemented 2 new enemies, a new shooting algorithm, and a hard mode with stronger enemies. On the second upload, I implemented some sounds for the game, a testing mode to test the mobs, some skill sets for the bosses, some made it into the final version. The Third upload I implemented more sounds.
