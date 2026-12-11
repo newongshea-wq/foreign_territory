@@ -82,25 +82,53 @@ Elite enemies and bosses award persistent currency, which can be spent in the ma
 
 Open `project.godot` in Godot 4 (the current project configuration targets 4.7) and press **F5**. Use Campaign to test room and floor progression, or Endless Waves to test combat, scaling, and augmentation builds.
 
+## Asset Credits
+
+| Creator | Title | Source |
+| --- | --- | --- |
+| MOMONGA | Sci-Fi Dungeon Crawler Roguelike Tileset Asset Pack | [itch.io](https://momongaa.itch.io/16x16-sci-fi-shooter-tileset-dungeon-crawler) |
+| IvoryRed | Rpg Miniatures : The Archer | [itch.io](https://ivoryred.itch.io/rpg-miniatures-the-archer) |
+| pixel-boy | Ninja Adventure - Asset Pack | [itch.io](https://pixel-boy.itch.io/ninja-adventure-asset-pack) |
+| Riclmbr | Pixel Projectiles - Bullets, Arrows & Laser Beams | [itch.io](https://riclmbr.itch.io/pixel-projectiles-bullets-arrows-laser-beams-472-animated) |
+| Phewcumber | Free Rat Pack | [itch.io](https://phewcumber.itch.io/rat-pack) |
+| LYASeeK | MiniFolks - Humans | [itch.io](https://lyaseek.itch.io/minifhumans) |
+| Pixelnauta | Pixel Dimensional Portal | [itch.io](https://pixelnauta.itch.io/pixel-dimensional-portal-32x32) |
+| The Game Smith | TopDown Fence Posts | [itch.io](https://not-a-kappa-games.itch.io/topdown-fence-posts) |
+
 ## Team Member Contributions
  
-## Team Member 1
+## Paul Nguyen
  
-### Main Role
+### Main Role - Technical Artist
+
+As the technical artist of the project, I was responsible for creating visual assets for the game
+and implementing free assets, animations, projectiles, and tilemaps to create a cohesive art style.
  
-### Sub-Role
+### Sub-Role - User Experience
  
+I was also responsible for creating a comfortable game experience for players, which included designing the HUD, upgrade/augmentation selection cards, and adding UI assets for all the buttons and displays.
+
 ### Contributions outside of roles
- 
+
+I helped contribute to some work related to level design, user interface, and game feel for the project.
+- Level Design: I helped build the level template (`level_template.tscn`) so that the map is cohesive in different rooms, and I integrated tilemap assets for the levels. I also set up editor guides to visually layout the rooms and exits.
+- User Interface: I integrated a free UI theme from itch.io to setup a consistent font and display layout, including the background color, button style, and frames for the game.
+- Game Feel: I contributed to the tuning of player dashing, pixel shadows, frame-timed attacks, projectile impacts, and animation cooldowns to improve the visual quality of gameplay.
+
 ### Joint contributions
+
+I worked with Leonardo to develop the checkerboard grid tilemaps and artistic style for the game. I also coordinated with Nicolas and Xunye to implement assets for specific mob attacks and work around unique gameplay mechanics with limited animations and sprites. I also had meetings with individual members to get feedback on game feel and visual assets.
  
-### Competency Claim: [Name of Competency] [Level]
+### Competency Claim: Versioning and Team Development - Developed
  
-**GitHub Username:**
-**Relevant Game System(s):**
+**GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
+
+**Relevant Game System(s):** Art and asset integration (Git branching and merging), level scenes, player/enemy animation and attack integration
  
 #### Claim
- 
+
+I am claiming Developed in Versioning and Team Development because of my art and asset integration into the shared repository while keeping up with changing gameplay mechanics. I worked on a seperate 'game-assets' branch and consistently merged 'main' into it to coordinate and solve conflicts with other teammates.
+
 #### Technical Approach
  
 #### Development and Iteration
