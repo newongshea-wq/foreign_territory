@@ -463,3 +463,119 @@ I used generative AI in order to help debug unknown errors as well as to help so
 - [Adjusted enemy nametag positioning](https://github.com/newongshea-wq/foreign_territory/commit/2f47d0c) — Improved presentation based on visible combat information.
 - [Overhead text clarity fix](https://github.com/newongshea-wq/foreign_territory/commit/4f1d751) — Improved font rendering under camera scaling.
 
+## Leonardo Redivo
+ 
+### Main Role - Level and World Designer
+
+As a Level and World Designer, I created the rooms and levels used throughout the game. My position also entailed working closely with our Technical Artist, Paul, to create assets to be used in the levels.
+ 
+### Sub-Role - Player Onboarding and Tutorial Design
+
+I helped create messages to guide the player with controls and gameplay systems and design the HUD interface which the player interacts with.
+ 
+### Contributions outside of roles
+
+Outside of my role, I helped on the creation and implementation of assets for player and enemy projectiles. I, along with the entire team, also contributed to the design of the HUD and the player menu.
+ 
+### Joint contributions
+
+I worked alongside Paul Nguyen, our technical artist, on the creation and iteration of level scenes and assets for world design.
+
+I worked alongside Kevin Jia, our AI and Behavior designer, on tutorial and world narrative design, as well as HUD and player menu.
+
+ 
+### Competency Claim: Versioning and Team Development - Developed
+ 
+**GitHub Username:** [leoredivo](https://github.com/leoredivo)
+**Relevant Game System(s):** Git, Communication, Versioning
+
+#### Claim
+
+I am claiming Developed on Versioning and Team Development as I worked with git throughout the entire length of the project to synchronize and coordinate progress and changes with my teammates. I have created a separate branched 'level-design' and have both merged changes to and from it to update the project and keep the version I was working on up to date. 
+
+#### Technical Approach
+
+Since my work was mostly aesthetic, it didn't directly conflict with the rest of the game, of which my teammates were working on, so most of my work was done in a branch that was isolated from other changes. Then, once my changes were ready to be shared with my teammates, I would push them to the branch, update the branch to the latest version of the game, and merge it with the main branch.
+
+#### Development and Iteration
+
+Over the course of the project, I utilized git to share my work and receive feedback from my teammates on the scenes for the level design. I used git as a tool to help the iterative process of creating scenes for the rooms in the levels.
+
+#### Testing and Evaluation
+
+I attempted to only commit and push changes that had already been tested, or resolved conflicts, however, there were times where changes had unexpected behavior. Two examples are when I pushed a conflict I thought was resolved and when I had to add collision to one of the assets of a level. In both cases, I had to push a commit to fix the issues.
+ 
+#### Your Contribution
+
+I have extensive experience with git and GitHub throughout both my Undergrad and Graduate School, therefore I was able to utilize the tool without any assistance from team members.
+
+#### Supporting Evidence
+ 
+- [First Commit](https://github.com/newongshea-wq/foreign_territory/commit/729ff249f489aa22557e82ec4193ac548fc6e492) - The first level I designed and showed my groupmates. Note, the commit was done much after I received feedback, since the level was originally shared in a discord call instead of via git
+- [Fixing Conflict Error](https://github.com/newongshea-wq/foreign_territory/commit/c76e7b964d7248dd4ea6626a69710d649eb2ea7f) - The previous commit had conflicts that were poorly resolved, so in this commit I fixed the conflict errors.
+- [Merge](https://github.com/newongshea-wq/foreign_territory/commit/15daecfed077674fdf45bcb0db7c868c6ce5727a) - Merging main into my branch to update my stale local repository.
+
+### Competency Claim: Interaction Design - Mastered
+ 
+**GitHub Username:** [leoredivo](https://github.com/leoredivo)
+
+**Relevant Game System(s):** Level Design, Attack Animation
+ 
+#### Claim
+
+I claim Mastery on Interaction Design based on my work on designing scenes for the levels, as well as my small contribution to tutorial design and projectile animation. The levels are how we set up the environment and world building for the game, and one of the ways to show the player's progress through the narrative. I am claiming to be able to create pixel-art assets and to be able to build a scene with said assets to create a game level. I am also claiming to have mastery over Godot's scene building tools and over LibreSprite's asset creation tools.
+ 
+#### Technical Approach
+
+ To create each scene, which was what each room that the game took place in was, we decided to create one scene as a template, where all room scenes inherit that template, and create all rooms in a level in that template. This way, there is continuity between rooms and it makes it simple to edit rooms, since one edit in this template affects all rooms automatically. 
+#### Development and Iteration
+
+First we needed a base prototype from which to start designing the level and the other aesthetic decisions from. Before we even started on working on the level, my group had a meeting where we discussed the theme of each level and where each level would take place. Originally, we decided to go with a suburban first level, where our protagonist would be placed in a city's suburbs. However, our technical artist was in charge of creating the assets for this level. To parallelize this process, I proceeded to use AI to generate place holder assets and created a scene that would be where one room of the level would take place.
+
+After this was created, I showed my progress in another meeting with my groupmates. We came to a decision that while the scene was a good proof of concept, it needed to contain more empty space for the player model to move in. At this point, Paul had generated the assets, therefore I could take advantage of that and create a scene with the new assets. After creating the new scene and meeting with Paul, we agreed that the scene I had created wasn't utilizing the checkerboard style grass as Paul had originally envisioned. To prevent this from happening again, we traded tasks for a brief period of time. This is when I became in charge of setting projectile and impact assets for the enemies and the player.
+
+The process of setting these projectiles was fairly simple, it only required small code changes to the foreign-territory/scripts/actors/enemy.gd and foreign-territory/scripts/actors/projectile.gd files, and picking a projectile and impact asset from the Pixel Projectiles assets. Once Paul finished implementing level 1, I was able to draw on it to create levels 2 and 3. During this period I also learned how to create assets in LibreSprite to use for the second level rooms. One issue we faced with these rooms was that the collision was not originally set for the walls in the room, allowing the player and enemies to phase through it. Once the collision was set, another problem appeared where enemies would get stuck in the corners of the room. To fix this issue, I chose to remove some of the elements in the scene that were causing the enemies to get stuck.
+#### Testing and Evaluation
+
+Most of the testing for the scenes was done in-game rather then in debug mode, since I needed to test for any shortcomings like phasing, whether or not the player was able to see where the tiles ended, and how the level looked with the respective zoom level. At first, we needed to test a lot of different iterations of the same room with different scales since the Zoom changed based on the assets, however, it also affected the room scene. 
+
+#### Your Contribution
+
+I created and designed the prototype levels and all of the rooms for levels 2 and 3. I received help from Paul for implementing level 1 and teaching me how to use LibreSprite. I used generative AI as a tutorial tool to teach me how to use the Godot Scene editor.
+#### Supporting Evidence
+ 
+-  [First Commit](https://github.com/newongshea-wq/foreign_territory/commit/729ff249f489aa22557e82ec4193ac548fc6e492) - The first level I designed and showed my groupmates. Note, the commit was done much after I received feedback, since the level was originally shared in a discord call instead of via git
+- [Prototype Scene](https://github.com/newongshea-wq/foreign_territory/commit/f132165fd7d9f6483657264a2d437dddadbc1697) - The first room designed with the assets designed by Paul
+- [Projectiles](https://github.com/newongshea-wq/foreign_territory/commit/f66a2dbe65f77aa3dd43ec841c594bac1619166f) - Adding projectiles for first level.
+- [New Levels](https://github.com/newongshea-wq/foreign_territory/commit/465a8ceb8ef8c48bfe65d2a8bba0d4d0cb9272b6) - My work for levels 2 and 3 including new assets.
+- [Fixing Collisions](https://github.com/newongshea-wq/foreign_territory/commit/76ca132f0731ce26c54ae8ea8d8b9ca1736bca66) - Removing elements from the scene to prevent enemies from getting stuck
+
+
+
+### Competency Claim: Evaluation and Iteration - Developed
+ 
+**GitHub Username:** [leoredivo](https://github.com/leoredivo)
+
+**Relevant Game System(s):** Tutorial Design, User Interface
+ 
+#### Claim
+
+I claim Developed on Evaluation and Iteration based on my work on the tutorial messages. The tutorial messages are how the game teaches the player its controls and mechanics while they play, instead of in a separate tutorial level. When I built the first version, my teammates had already added some instructions to the HUD. So, my goal was to either make those instructions more visible or add information that had yet to be added. To do that I took an iterative process where I built different versions and played the game to see how the messages actually behaved, and changed the system to fix them. I was also responsible for gathering feedback during the game festival event on Monday, so I was able to observe player onboarding and what each player struggled with. I am claiming to be able observe and evaluate the information the game is providing a player and change that process so that it is clearer.
+ 
+#### Technical Approach
+
+The tutorial system lives in the HUD. Any part of the game can ask for a message by calling [`show_tutorial()`](https://github.com/newongshea-wq/foreign_territory/blob/main/foreign-territory/scripts/ui/game_hud.gd#L282-L290) with an id, the text, and an optional input action. Messages go into a queue and are shown one at a time for 7 seconds each by [`_show_next_tutorial()`](https://github.com/newongshea-wq/foreign_territory/blob/main/foreign-territory/scripts/ui/game_hud.gd#L294-L303). Messages, so far, appear in three different scenarios: when a player reaches certain rooms, like controls in the starting room; when certain events happen, like when ship parts are dropped; and when certain enemies appear, like bosses. I also made a [`TutorialTrigger`](https://github.com/newongshea-wq/foreign_territory/blob/main/foreign-territory/scripts/world/tutorial_trigger.gd) area that can be placed directly in a room scene in the editor. It shows its message when the player walks into it, which is how the welcome message in [level0](https://github.com/newongshea-wq/foreign_territory/blob/main/foreign-territory/scenes/world_environment/level0.tscn) works.
+
+#### Development and Iteration
+
+My first iteration of the tutorial had four separate messages in the starting room: one for moving, one for dashing, one for switching aim, and one for using the doors. When I played through the game to test it, I noticed three problems. The first problem was that the messages were showing up in the wrong room. Four messages at 7 seconds each meant almost 30 seconds of text. In a normal playthrough, a player would be well into the second room before the all the messages would finish appearing. To fix this I combined these messages into one single message, so the player can receive all of the information quickly. The second problem was that messages were easy to miss since the message box was at the top of the screen. To fix this, I repositioned the box lower so that it is better located for the player. The third problem was that once a player understood a message, it still stayed on screen for its full time, covering part of the game. To fix this, once the player pressed the button the message was about, the message would go away. 
+#### Testing and Evaluation
+
+Most of the testing was done by playing the game from the start of a run, the same way a new player would. I checked that each message appeared in the right room and that it was visible while I was focused on combat. I also checked that it disappeared at the right time. I used the debug key to reset the messages between runs, and the team's debug keys for advancing waves to quickly reach bosses and later rooms to check those messages. I also tested some edge cases like opening a menu while a message was showing, triggering the same message twice, and leaving a room in the middle of a message. One shortcoming is that the message text is written by hand. If the controls were ever changed, the text would need to be updated manually. 
+
+#### Your Contribution
+
+I designed and implemented the tutorial message system, including the message box in the HUD, the message queue, saving which messages were seen, the `TutorialTrigger` area, and the messages themselves. The HUD, save system and enemy code that I added the messages to were written by my groupmates. I used generative AI to help me write the code for the tutorial system, and then tested and revised it myself based on how it played.
+#### Supporting Evidence
+ 
+-  [Tutorial Commit](https://github.com/newongshea-wq/foreign_territory/commit/44d0bd4fb08e3fbdf3c59d04bee91d1c9591da0d) - All of the changes to create the tutorial system.
