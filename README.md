@@ -12,7 +12,7 @@ With limited equipment and no easy way home, the player must survive by salvagin
 ## Project Resources
  
 - [Web-playable version of our game](https://midnightnixs.itch.io/foreign-territory)
-- [Trailer](https://youtube.com/)
+- [Trailer](https://youtu.be/vVIDZzZ7h5w)
 - [Press Kit](https://app.notion.com/p/ForeignTerritory-Press-Kit-56c8032671b48287910301d916588ce9?source=copy_link)
 - [Proposal](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing)
 
@@ -463,3 +463,178 @@ I used generative AI in order to help debug unknown errors as well as to help so
 - [Adjusted enemy nametag positioning](https://github.com/newongshea-wq/foreign_territory/commit/2f47d0c) — Improved presentation based on visible combat information.
 - [Overhead text clarity fix](https://github.com/newongshea-wq/foreign_territory/commit/4f1d751) — Improved font rendering under camera scaling.
 
+## Kevin Jia
+
+### Main Role - Enemy AI
+
+I was responsible for how enemies behaved(movement, attacks, thinking). I tried creating data files that describe an enemy's health, movement, and attacks, so a new enemy is a resource instead of another branch in enemy.gd. However, that task proved to be quite difficult so I implemented it in primarily the bosses(executioner and rat_king). The other enemies run on a traditional string-driven build.
+
+### Sub-Role - Narrative
+
+I wrote and implemented the story framing. These consisted on three primarily cutscenes: intro(crash landing on Earth), outro(win), and death screen. 
+
+### Contributions outside of roles - Game Trailer
+
+I recorded and edited the trailer of the game using DaVinci Resolve and non-copyrighted epic battle music online.
+
+### Joint contributions - Character and Sound Design and Game Direction
+
+I took part in making decisions on how characters looked, and the overall pivot from a suburban neighborhood to a medieval earth design style. I also took a role in the initial idea of the game, its gameplay framekwork, and overall direction. Additionally, I contributed to implementing some of the sounds, such as, cutscene typing, and main menu music(non copyright).
+
+### Competency Claim: 
+
+**GitHub Username:** [lavatoken](https://github.com/lavatoken)
+
+**Relevant Game System(s):** Enemy data framework, enemy brain, boss resources, cutscenes, music
+
+#### Claim
+
+I am claiming Developed in Engine Usage because I used Godot's own architecture(custom Resources, .tres files, node composition, and autoload audio) to make enemies and cutscenes data driven instead of being hardcoded(albeit there's a mix so not mastered), then applied that to a second different boss without writing new behavior code.
+
+#### Technical Approach
+
+- Custom Resource classes(EnemyData, AttackData, BossPhase) with @export_group, @export_range and typed arrays(Array[AttackData], Array[BossPhase]) so every enemy state is editable in the .tres file.
+- EnemyRegistry maps a catalog id to a .tres path and caches the load resource. If there's no data per ID, the enemy will use the old code
+- EnemyBrain is a child Node to EnemyActor, composing new behavior onto existing actor
+- Signals: spawned_minion allows wave director to count minions/non-boss enemies.
+- Cutscenes are CanvasLayers that use Label.visible_characters with VC_CHARS_AFTER_SHAPING(no need for recentering!), Tweens for crash landing/white flashbang, and await based timing
+- Menu music uses AudioStreamPlayer in AudioManager, so it keeps playing
+
+#### Development and Iteration
+
+Initially I creaated many Resource subclasses(projectile, charge, melee, etc). However, I soon came to realize that it was too large to finish. That's when I thought about implementing for Boss first, then enemy if there was time, so I downsized to just one AttackData(instead of multiple). This gave certain bosses, like the Executioner with their own custom attacks(sweep, charge, multi-axe throw[sick right]) and the Rat King with their own moves. As for the cutscenes, I spent a majority of the time trying to understand and create an intro cutscene, but once that was complete, I was able to copy and alter it to create the outro and death screen.
+
+#### Testing and Evaluation
+
+I ran each boss primarily in the regular campaign mode rather than test modes. This is because I actually had a lot of fun playing the game. These tests were primarily to test whether or not the bosses were running on the new enemy brain or the old enemy file. I also tested the cutscenes' skip(ESC), advance paths(any key), and returning to menu after a run rather than replaying the intro.
+
+#### Your Contribution
+
+I used an LLM to help understand certain game systems and with pseudocode. I then wrote the enemy framework files, the boss .tres files, the brain hookup in enemy.gd and wave_director.gd, the cutscene scripts, and the music and sfx hookup for the title screen and cutscenes respectively.
+
+#### Supporting Evidence
+
+- [enemy_data + attack_data progress](https://github.com/newongshea-wq/foreign_territory/commit/059daaa0d563815a258169a98ee2d66aa8bd7e2c) - First pass of typed Resource data.
+- [Downsized for simplicity](https://github.com/newongshea-wq/foreign_territory/commit/502062e) - Collapsing Resource subclasses into one AttackData.
+- [EnemyData export groups](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/enemies/data/enemy_data.gd#L6-L53) - Inspector tracked enemy data.
+- [EnemyRegistry lookup and fallback](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/enemies/data/enemy_registry.gd#L5-L20) - id to .tres with caching, null means old AI.
+- [Brain composed onto EnemyActor](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/actors/enemy.gd#L169-L211) - Data or legacy stats chosen in _ready
+- [brain done](https://github.com/newongshea-wq/foreign_territory/commit/cacad902592b96705331295c12fddd13ba665f21) - EnemyBrain state machine landed.
+- [executioner](https://github.com/newongshea-wq/foreign_territory/commit/78f1f9ecd05387211b4c4ece00af9b4cb3cd03a6) and [rat king](https://github.com/newongshea-wq/foreign_territory/commit/f54db24f781660236a81b1a4d6b017452d6246df) - Two different bosses from data.
+- [intro complete](https://github.com/newongshea-wq/foreign_territory/commit/223f5128724053db4f5685a0ce43b150089bc07e) and [typewriter line](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/ui/intro.gd#L86-L106) - CanvasLayer cutscene using visible_characters and await.
+- [Music + Outro](https://github.com/newongshea-wq/foreign_territory/commit/458d199677646b3d60e671e08f082fe76a56563a) - Autoload music player that ignores pause, plus the outro.
+
+---
+
+### Competency Claim: Debugging and Testing - Developed
+
+**GitHub Username:** [lavatoken](https://github.com/lavatoken)
+
+**Relevant Game System(s):** Enemy brain / registry integration, Executioner boss, cutscenes
+
+I am claiming Developed in Debugging and Testing because I diagnosed a failure: Executioner acts like before.
+
+#### Technical Approach
+
+- In debug builds, each boss' name label shows the brain's current state (i.e. "Executioner [Move]").
+- EnemyData.validate() lists authoring mistakes(empty id, split settings, pack size min > max)
+- The registry treats "no data" as legacy AI, so even on failure, there's a backup
+
+#### Development and Iteration
+
+After connecting the Executioner, it moved exactly like before. My first thought(fortunately) was: "is the new AI even running?" The label had no state tag, so the brain was not running, but path was pointing in the wrong direction thus returning null and the enemy would fallback to the old AI. 
+
+#### Testing and Evaluation
+
+After each fix I reran the boss room and checked the label state cycle. It should be showing MOVE to WINDUP to ATTACK to RECOVER, and that each attack should be damaging the player. Each time it didn't work, I'd go back to the drawing board.
+
+#### Your Contribution
+
+I used an LLM to help debug any annoying errors, then fixed these bugs in our repo.
+
+#### Supporting Evidence
+
+- [executioner](https://github.com/newongshea-wq/foreign_territory/commit/78f1f9ecd05387211b4c4ece00af9b4cb3cd03a6) - Sprite null check indentation fix and first registry path.
+- [Executioner typo fix](https://github.com/newongshea-wq/foreign_territory/commit/8e6f706146e0b6c706763820425db4af15ffe8aa) - Registry path corrected to real .tres location.
+- [Debug state label](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/actors/enemy.gd#L633-L634) - Exposure
+- [EnemyData.validate()](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/enemies/data/enemy_data.gd#L80-L90) - Authoring mistake checks.
+
+---
+
+### Competency Claim: Versioning and Team Development - Developed
+
+**GitHub Username:** [lavatoken](https://github.com/lavatoken)
+
+**Relevant Game System(s):** enemy-ai feature branch, shared enemy.gd /
+wave_director.gd / main.gd
+
+#### Claim
+
+I am claiming Developed in Versioning and Team Development because I developed the enemy AI on its own feature branch, regularly merged main into it(informing my teammates) into staying compatbiel with teammates' changes, resolved conflicts in shared files without removing their features, and delivered work through, and also approving other, pull requests.
+
+#### Technical Approach
+
+- Worked on enemy-ai from the start
+- Merged origin/main into enemy-ai repeatedly before merging back so conflicts were resolved on my branch and not messing up anybody else
+- Used git stash to set aside editor UID churn in main.tscn when switching branches, and updating .gitignore
+
+#### Development and Iteration
+
+The biggest conflict was enemy.gd which my teammates kept changing(sprite scenes, charger/sniper states, pixel shadows, etc) at the same time as my brain wiring. Early on, my function replacements removed teammate code, but I was able to restore it in follow up commits. Later on, I deleted my teammate's frame_change connection which I then caught while debugging the Executioner. I merged my enemy.gd against origin/main function by function before comitting, instead of trusting an auto merger.
+
+#### Testing and Evaluation
+
+After each merge I ran the game in the regular campaign mode. I checked debugger error tabs and confirmed that old enemies still behaved as on main and that boss enemies showed state labels.
+
+#### Your Contribution
+
+I managed the enemy-ai branch, every merge from main into it. I also assisted in another teammate's git conflicts.
+
+#### Supporting Evidence
+
+- [Pull request #8 (enemy-ai → main)](https://github.com/newongshea-wq/foreign_territory/pull/8) / [merge commit](https://github.com/newongshea-wq/foreign_territory/commit/378b2121cd44db7113617854f574e72ea24ca6b5) - Delivering the branch through a PullRequest.
+- [Merge origin/main into enemy-ai (Dec 5)](https://github.com/newongshea-wq/foreign_territory/commit/5a54f9c295317318391a9c554587677d9c71b120)
+- [Merge origin/main into enemy-ai (Dec 10)](https://github.com/newongshea-wq/foreign_territory/commit/ec19a2c35ad2c031b4cec2ede9fe1eb7e40aae40) 
+- [Merge main into enemy-ai](https://github.com/newongshea-wq/foreign_territory/commit/ad928d4d486b81d435f8ead3c0d10fbd32802169) and [merge and _draw_pixel_shadow base](https://github.com/newongshea-wq/foreign_territory/commit/3f38f72b8ce347d2f71861e852e4bf02152a1663) - Fix enemy.gd against teammate shadow and sprite work.
+- [Restoring teammate code](https://github.com/newongshea-wq/foreign_territory/commit/6222ed6136a09188e5d251831e4c9d4646ce8a5e) - Sprite block, sniper health, and spawn cap restored after my mistake.
+
+---
+
+### Competency Claim: System Interrelations - Developed
+
+**GitHub Username:** [lavatoken](https://github.com/lavatoken)
+
+**Relevant Game System(s):** Enemy brain ↔ wave director ↔ relic/weapon
+systems ↔ player health
+
+#### Claim
+
+I am claiming Developed in System Interrelations because the enemy AI had to work alongside systems owned by my teammates.
+
+#### Technical Approach
+
+- Attack tokens vs horde size handled by the wave director(MAX_ATTACKERS = 3) caps how many can attack at once.
+- Token leaks: tokens are released on RECOVER, on death
+- Split/summons vs. room clear: Rat King minions are created by the brain not the wave director. Each minion is announced through spawned_minion, yet the room doesn't unlock while rats are still alive.
+
+#### Development and Iteration
+
+Adding packs changed the wave director's calculations: a pack of 3 dogs count as 3 spawns. So I subtracted extras from remaining spawn count and reserve last slow for a boss wave if needed. I also exposed a double spawn timer issue, keeping reset outside of batch loop so they don't fire twice.
+
+#### Testing and Evaluation
+
+I tested room clears with the Rat King(room must stay locked until every enemy is defeated), watched debug labels to confirm that no more than 3 token-using enemies were in an ATTACK state at once(this one was difficult).
+
+#### Your Contribution
+
+I designed and implemented the token system, minion registration, hidden state guards, packs and spawn cap. I used Claude to help design these interactions and generate Pseudocode. I integrated it and adjusted for teammates' changes.
+
+#### Supporting Evidence
+
+- [Token take/release](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/enemies/enemy_brain.gd#L358-L372) - Shared attacker cap.
+- [Token released on death](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/actors/enemy.gd#L777-L778) and [reset per room](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/systems/wave_director.gd#L133) - Preventing token leaks.
+- [Minions emitted via signal](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/enemies/enemy_brain.gd#L385-L401) and [registered by the director](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/systems/wave_director.gd#L199-L202) - Room clear correctness.
+- [Split thresholds](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/enemies/enemy_brain.gd#L427-L433) - Rat King 66%/33% swarms.
+- [Hidden guard in take_damage](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/actors/enemy.gd#L684-L685) - Relics vs. burrowed enemies.
+- [Separation](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/enemies/enemy_brain.gd#L266-L282) - Soft push between enemies.
+- [Spawn with packs](https://github.com/newongshea-wq/foreign_territory/blob/9eab6c5e2b9a1cf2f089943038b44021951fd334/foreign-territory/scripts/systems/wave_director.gd#L161-L196) - Registry lookup, pack math, boss slot reserved.
