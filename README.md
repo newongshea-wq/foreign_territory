@@ -180,21 +180,39 @@ Health was previously shown as a bar, but now it is shown as hearts that fill in
 
 ##### UI Changes
 
+The game has been visually improved to implement the assets from **Ninja Adventure - Asset Pack**, which includes the UI, skill icons, and enemy drops. Each reward card includes a skill icon from 'skill_icons.png', which splits the sprite sheet into squares and can be retrieved as a pair value. The UI assets include the theme and font, which is placed in 'main_theme.tres' and 'ui_font.tres'. These resource files are applied to the whole game, and I've adjusted specific texts and frames many times to make the game more visually pleasing.
+
 <img width="613" height="342" alt="Screenshot 2026-12-11 at 12 10 10 PM" src="https://github.com/user-attachments/assets/cc317fc8-fd01-4b50-85fb-ed4b85bbcd8a" /> 
 
 <img width="613" height="351" alt="Screenshot 2026-12-11 at 12 13 06 PM" src="https://github.com/user-attachments/assets/0cf60f37-b7e3-4dc3-b0af-b229bae8d654" />
 
-<img width="375" height="416" alt="Screenshot 2026-12-11 at 12 14 36 PM" src="https://github.com/user-attachments/assets/e99e8c39-3939-4ff7-a47c-bbf8902d38e8" />
+<img width="420" height="416" alt="Screenshot 2026-12-11 at 12 14 36 PM" src="https://github.com/user-attachments/assets/e99e8c39-3939-4ff7-a47c-bbf8902d38e8" />
 
 <img width="613" height="416" alt="Screenshot 2026-12-11 at 12 14 55 PM" src="https://github.com/user-attachments/assets/46910679-fc20-472a-adbc-6b0676a9d72b" />
 
 <img width="1192" height="495" alt="Screenshot 2026-12-11 at 12 39 06 PM" src="https://github.com/user-attachments/assets/ec09cd53-4c05-4eb1-a5d4-28fc808df05a" />
- 
+
+I've also added major changes to 'level_template.tscn', which includes the use of inherited scenes and guides to create the levels. The entire map is built in 'level_template.tscn', and each room inherits from this scene tree so that the background and details look the same. In every room, the 'BoundsGuide', 'ExitGuide', and 'PlayerSpawn' nodes shift according to the position of the room in the map. The room exits also use an animated portal with a closed, red state to indicate the room's clear status. After leaving the room, the gates close to lock the player within the next room.
+
+Additionally, the UI, HUD, and menus use ZOOMS and font sizes in multiple of 9 to make the pixels more clear. The font is also given a black border to make some of the text easier to read.
+
 #### Development and Iteration
- 
+
+Adjusting the HUD and UI took a lot of trial and error to create a visually pleasing game. Similarly to web development, a lot of adjustments have to be made to get the right frames, palettes, and font sizes to avoid creating a messy screen. In particular, the hearts and reward icons took a lot of time to implement, as they had unique sprite sheets that needed to be implemented in a specific way.
+
+Decorating the room exits also took some time because I wanted to implement different portal colors to indicate whether a room was cleared. I would have loved to design different room exits for each room, but under the time constraints of the final project, I chose the portals because they looked visually appealing.
+
 #### Testing and Evaluation
+
+I verified each visual design implementation by playing the game and putting myself in the shoes of a new player. I made sure that I could see the HUD during gameplay, that the skills icons match the actual upgrade/augmentation, and that the room exit states can be easily understood. I also asked my other teammates to play the game without telling them about the changes to see if their gameplay experience actually improved.
  
 #### Your Contribution
+
+I integrated all of the HUD, UI, portal, drops, icons, and tile art into the game. I also build the first 'level_template.tscn' and floor 1 rooms, and integrated them into 'main.tscn'. Most of the UI and art assets came from free resources listed in the asset credits, but I created the checkerboard tileset and brick wall pattern.
+
+Our Gameplay Systems Programmer set up the UI and 'level_template.tscn' placeholders, but I eventually replaced them with assets.
+
+I used Claude to find where specific UI elements and
  
 #### Supporting Evidence
  
