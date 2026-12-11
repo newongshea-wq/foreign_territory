@@ -161,7 +161,7 @@ I used Claude to explain the best merge workflow for Github Desktop and to help 
  
 **GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
 
-**Relevant Game System(s):** 
+**Relevant Game System(s):** Enemy animation, attack telegraphs
  
 #### Claim
  
@@ -202,35 +202,6 @@ I used Claude to explain the best merge workflow for Github Desktop and to help 
 **GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
 
 **Relevant Game System(s):** 
- 
-#### Claim
- 
-#### Technical Approach
- 
-#### Development and Iteration
- 
-#### Testing and Evaluation
- 
-#### Your Contribution
- 
-#### Supporting Evidence
- 
-- [Link] - Description of what this demonstrates.
-
-## Team Member 2
- 
-### Main Role
- 
-### Sub-Role
- 
-### Contributions outside of roles
- 
-### Joint contributions
- 
-### Competency Claim: [Name of Competency] [Level]
- 
-**GitHub Username:**
-**Relevant Game System(s):**
  
 #### Claim
  
