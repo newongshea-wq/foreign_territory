@@ -61,6 +61,12 @@ var _xp_bar: TextureProgressBar
 var _xp_label: Label
 var _dash_label: Label
 var _dash_time_label: Label
+const TUTORIAL_TIME := 7.0
+var _tutorial_panel: PanelContainer
+var _tutorial_label: Label
+var _tutorial_queue: Array[Dictionary] = []
+var _tutorial_current: Dictionary = {}
+var _tutorial_time: float = 0.0
 
 # builds the gameplay HUD and controls that still work while paused
 func _ready() -> void:
@@ -150,10 +156,26 @@ func _ready() -> void:
 	help.offset_left = 20 
 	help.offset_bottom = -16  
 	_help = help
+	
+	add_to_group("hud")
+	_tutorial_panel = PanelContainer.new()
+	_tutorial_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tutorial_panel.visible = false
+	canvas.add_child(_tutorial_panel)
+	_tutorial_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_tutorial_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_tutorial_panel.offset_top = 200
+	_tutorial_label = Label.new()
+	_tutorial_label.add_theme_font_size_override("font_size", 36)
+	_tutorial_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tutorial_panel.add_child(_tutorial_label)
 
 
 # handles pause controls and numbered reward selections
 func _input(event: InputEvent) -> void:
+	var tutorial_action: String = _tutorial_current.get("action", "")
+	if not tutorial_action.is_empty() and event.is_action_pressed(tutorial_action):
+		_tutorial_time = minf(_tutorial_time, 0.6)
 	if event.is_action_pressed("pause") and (pause_menu_open or _overlay == null):
 		pause_requested.emit()
 		get_viewport().set_input_as_handled()
@@ -211,6 +233,11 @@ func _process(delta: float) -> void:
 		_message_time -= delta
 		if _message_time <= 0.0:
 			_message.text = ""
+	
+	if not _tutorial_current.is_empty() and not get_tree().paused:
+		_tutorial_time -= delta
+		if _tutorial_time <= 0.0:
+			_show_next_tutorial()
 
 func _update_hearts(current: float, maximum: float) -> void:
 	var heart_count := ceili(maximum / HEALTH_PER_HEART)
@@ -249,6 +276,37 @@ func setup(target: PlayerController, run_progression: RunProgression, wave_direc
 func show_message(value: String) -> void:
 	_message.text = value
 	_message_time = 3.0
+
+
+# queues a one-time hint; until_action closes it early when that input is pressed
+func show_tutorial(id: String, text: String, until_action: String = "") -> void:
+	if GameData.has_seen_tutorial(id) or _tutorial_current.get("id", "") == id:
+		return
+	for entry in _tutorial_queue:
+		if entry["id"] == id:
+			return
+	_tutorial_queue.append({"id": id, "text": text, "action": until_action})
+	if _tutorial_current.is_empty():
+		_show_next_tutorial()
+
+
+# displays the next queued hint, or hides the box when none are left
+func _show_next_tutorial() -> void:
+	if _tutorial_queue.is_empty():
+		_tutorial_current = {}
+		_tutorial_panel.visible = false
+		return
+	_tutorial_current = _tutorial_queue.pop_front()
+	GameData.mark_tutorial_seen(_tutorial_current["id"])
+	_tutorial_label.text = _tutorial_current["text"]
+	_tutorial_panel.visible = true
+	_tutorial_time = TUTORIAL_TIME
+	
+# drops hints that haven't been shown yet and closes the current one
+func clear_tutorials() -> void:
+	_tutorial_queue.clear()
+	_tutorial_current = {}
+	_tutorial_panel.visible = false
 
 
 # shows selectable upgrades or relics and pauses gameplay behind them

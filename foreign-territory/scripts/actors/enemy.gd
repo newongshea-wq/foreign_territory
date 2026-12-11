@@ -203,6 +203,12 @@ func _ready() -> void:
 		_brain = EnemyBrain.new()
 		add_child(_brain)
 		_brain.setup(self)
+	if tier == "boss":
+		get_tree().call_group("hud", "show_tutorial", "enemy_boss", "A boss! It fires faster and hits harder.")
+	elif enemy_kind == "charger":
+		get_tree().call_group("hud", "show_tutorial", "enemy_charger", "Chargers flash yellow, then rush you. Dash sideways!", "dash")
+	elif enemy_kind == "sniper":
+		get_tree().call_group("hud", "show_tutorial", "enemy_sniper", "Snipers show a red line before firing. Move off it!")
 
 
 # sets stats from EnemyData and returns starting health

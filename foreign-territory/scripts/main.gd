@@ -78,6 +78,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_L:
 			if director != null:
 				director.debug_advance_wave()
+		KEY_K:
+			GameData.reset_tutorials()
+			hud.show_message("Tutorials reset")
 		_:
 			return
 	get_viewport().set_input_as_handled()
@@ -337,6 +340,12 @@ func _on_room_started(floor_number: int, room_number: int) -> void:
 	else:
 		hud.show_message("Floor %d, Room %d/%d" % [floor_number, room_number, director.rooms_per_floor])
 	world.call("set_exits_locked", _endless_mode or room_number != 0)
+	if not _endless_mode and room_number == 0:
+		hud.show_tutorial("controls",
+			"WASD / Arrows: move     SPACE: dash\nT: switch aim     E at the green door: next room",
+			"interact")
+	elif floor_number == 1 and room_number == 1:
+		hud.show_tutorial("combat", "You shoot the nearest enemy automatically.\nClear the room to open the doors.")
 
 
 # collects leftover rewards and applies room-clear relic effects
@@ -366,6 +375,7 @@ func _unlock_cleared_room() -> void:
 		return
 	if director.room_number == director.rooms_per_floor and ship_parts < director.floor_number:
 		hud.show_message("Collect the ship part to unlock the exit")
+		hud.show_tutorial("ship_part", "Bosses drop a ship part. Pick it up to unlock the exit.")
 		return
 	if max_floors > 0 and ship_parts >= max_floors and director.floor_number >= max_floors:
 		_finish_run(true)
@@ -373,6 +383,7 @@ func _unlock_cleared_room() -> void:
 	world.call("set_exits_locked", false)
 	if director.room_number != 0:
 		hud.show_message("Room clear! Press E at a green doorway")
+		hud.show_tutorial("room_clear", "Doors turn green when a room is clear. Press E next to one.", "interact")
 
 
 # responds to doorway interaction only after the current room is complete
@@ -392,6 +403,7 @@ func _on_room_change_requested(next_floor: int, next_room: int) -> void:
 
 # switches rooms without resetting the player's upgrades or relics
 func _enter_next_room(next_floor: int, next_room: int) -> void:
+	hud.clear_tutorials()
 	if _run_ended:
 		return
 	_load_room(next_room, _pending_exit_position, _pending_exit_direction, next_floor)
