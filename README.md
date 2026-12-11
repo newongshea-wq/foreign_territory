@@ -263,6 +263,42 @@ I added a new feature to the charger, which is a 'prepare' animation before char
  
 - [Link] - Description of what this demonstrates.
 
+### Competency Claim: Engine Usage - Mastered
+ 
+**GitHub Username:** [paulnguyendesigns](https://github.com/paulnguyendesigns)
+
+**Relevant Game System(s):** Tilemaps, TimeMapLayer nodes, Tile collisions, Inherited level Scenes
+ 
+#### Claim
+
+I am claiming Mastery in Engine Usage for developing the game's levels for 'level_template.tscn' with Godot's TileMapLayer nodes, TileSet resources, and inherited scenes for each room. The tilemaps are organized into separate tile layers and built with collision so that players and enemies don't fall out of the room. I also used inherited scenes to create consistent rooms with the level template.
+ 
+#### Technical Approach
+
+Similarly to drawing, I wanted to create a tilemap where I can paint layers that start from the background to the details of the map. I split the tiles into seperate TileMapLayer nodes in 'level_template.tscn', which included Ground, Grass, Details, Fence, Buildings, and Level_Objects. Each layer has its own tiles and stacks on top of each other, so I can select and drag specific objects without it overlapping.
+ 
+#### Development and Iteration
+
+Initially, I thought that each room needed to be built seperately because of how the rooms were built by our Gameplay Systems Programmer. However, I realized that the Level Designer and I would have to redraw the entire map for every room, and it would be difficult to sync the same map designs. Using inherited scenes worked like a charm because we only needed to create one map and build off from it.
+
+There were also problems that occurred when some rooms would stop updating when I changed 'level_template.tscn', but this was quickly fixed by closing Godot once in a while to update all the room scenes.
+ 
+#### Testing and Evaluation
+
+I tested the tile layers and collision by entering the game and walking to every side and corner to make sure that the collisions were working well and that every room has the same level of detail.
+
+I also made sure that the inherited scenes worked by making changes in 'level_template.tscn' and checking if the changes showed up in other rooms.
+ 
+#### Your Contribution
+
+I manually set up the TileMapLayer nodes, the TileSet and physics collision layer, the level template, and the tilemap asset to build the map.
+
+The original 'level.gd' and room code were written by our Gameplay Systems Programmer.
+
+I used Claude to help explain how inherited scenes work in Godot and to help with rooms that stopped syncing. 
+ 
+#### Supporting Evidence
+- [Implemented 3 rooms + UI assets](https://github.com/newongshea-wq/foreign_territory/commit/5cf2593ee8934488b3d690cbf0a7a07878a2f1a4) - First version of the level template and floor 1 rooms
 
 
 ### Competency Claim: Versioning and Team Development Mastered
