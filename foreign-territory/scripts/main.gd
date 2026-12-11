@@ -12,6 +12,8 @@ const LEVEL_SCENE = preload("res://scenes/world_environment/level_template.tscn"
 @export var relic_reward_share: float = 0.30
 @export_range(0.0, 0.05, 0.0005) var pity_increase_per_kill: float = 0.003
 @export_range(1, 200) var pity_guarantee_kills: int = 25
+# cutscene :P
+@export var play_intro: bool = true
 
 var menu: MainMenu
 var menu_layer: CanvasLayer
@@ -33,12 +35,16 @@ var _pending_exit_position: Vector2
 var _pending_exit_direction: String = "right"
 
 
-# creates the input actions and opens the main menu
+# creates input action then intro
 func _ready() -> void:
 	_setup_input()
-	_show_menu()
-
-# defines movement and dashing without editing the team's input settings
+	if play_intro:
+		var intro := IntroCutscene.new()
+		add_child(intro)
+		intro.finished.connect(_show_menu)
+	else:
+		_show_menu()
+# define movement and dashing w/o editing team's input settings
 func _setup_input() -> void:
 	var controls := {
 		"move_left": [KEY_A, KEY_LEFT],
