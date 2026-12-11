@@ -153,9 +153,29 @@ I used Claude to explain the best merge workflow for Github Desktop and to help 
  
 #### Supporting Evidence
  
-- [Merge branch 'main' into game-assets](https://github.com/newongshea-wq/foreign_territory/commit/22087687ae62fa81500f5d5f10cda4b293219bf4) - Description of what this demonstrates.
- - [mistake on duplicating file](https://github.com/newongshea-wq/foreign_territory/commit/1a76240bcb1ec2db4279b3444ffe166e7b19745f) - 
- - [Implementing mob assets after merging](https://github.com/newongshea-wq/foreign_territory/commit/336a4a4d175405bf192013d706e8f1ee71d5c842) - 
+- [Merge branch 'main' into game-assets](https://github.com/newongshea-wq/foreign_territory/commit/22087687ae62fa81500f5d5f10cda4b293219bf4) - Example of a standard procedure to merge 'main' into 'game-assets', then back to 'main' afterwards
+ - [mistake on duplicating folder](https://github.com/newongshea-wq/foreign_territory/commit/1a76240bcb1ec2db4279b3444ffe166e7b19745f) - Catching duplicate folder mistake and fixing the problem immediately
+ - [Implementing mob assets after merging](https://github.com/newongshea-wq/foreign_territory/commit/336a4a4d175405bf192013d706e8f1ee71d5c842) - Testing enemy mechanics and implementing mob assets
+
+### Competency Claim: [Name of Competency] [Level]
+ 
+**GitHub Username:**
+**Relevant Game System(s):**
+ 
+#### Claim
+ 
+#### Technical Approach
+ 
+#### Development and Iteration
+ 
+#### Testing and Evaluation
+ 
+#### Your Contribution
+ 
+#### Supporting Evidence
+ 
+- [Link] - Description of what this demonstrates.
+
 ## Team Member 2
  
 ### Main Role
