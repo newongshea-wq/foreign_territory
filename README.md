@@ -14,7 +14,7 @@ With limited equipment and no easy way home, the player must survive by salvagin
 - [Web-playable version of our game](https://midnightnixs.itch.io/foreign-territory)
 - [Trailer](https://www.youtube.com/watch?v=vVIDZzZ7h5w)
 - [Press Kit](https://app.notion.com/p/ForeignTerritory-Press-Kit-56c8032671b48287910301d916588ce9?source=copy_link)
-- [Proposal](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing)
+- [Proposal](https://docs.google.com/document/d/1zNerCjyT2BCe7K0iUATEweij3GEUXgYMAHrn7VlxhLo/edit?usp=sharing)
 
 ## Gameplay Explanation
  
