@@ -171,7 +171,7 @@ I am claiming Mastery in Interaction Design for making significant adjustments t
 
 ##### HUD Changes
 
-<img width="613" height="342" alt="Screenshot 2026-12-11 at 12 10 10 PM" src="https://github.com/user-attachments/assets/cc317fc8-fd01-4b50-85fb-ed4b85bbcd8a" />
+| <img width="613" height="342" alt="Screenshot 2026-12-11 at 12 10 10 PM" src="https://github.com/user-attachments/assets/cc317fc8-fd01-4b50-85fb-ed4b85bbcd8a" /> | <img width="1457" height="794" alt="Screenshot 2026-12-11 at 12 11 27 PM" src="https://github.com/user-attachments/assets/47254ce2-e082-447f-b187-44e6640d477e" /> |
 
 ##### UI Changes
  
