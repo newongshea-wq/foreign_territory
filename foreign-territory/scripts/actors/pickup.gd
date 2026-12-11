@@ -6,6 +6,15 @@ signal collected(pickup_kind: String)
 var pickup_kind: String = "upgrade"
 var _age: float = 0.0
 
+const UPGRADE_ICON := preload("res://assets/drops/Book.png")
+const AUGMENT_ICON := preload("res://assets/drops/ScrollEmpty.png")
+const SHIP_PART_ICONS := [
+	preload("res://assets/drops/Caltrop.png"),
+	preload("res://assets/drops/Scroll.png"), 
+	preload("res://assets/drops/BarMithril.png"), 
+]
+var part_index: int = 0  # which boss part this is (main.gd sets it)
+const ICON_SCALE := 1.0  
 
 # enables collection when the player touches the reward
 func _ready() -> void:
@@ -38,14 +47,21 @@ func _physics_process(_delta: float) -> void:
 			break
 
 
-# draws different colors and symbols for rewards and ship repair parts
+# drop different rewards and ship repair parts
 func _draw() -> void:
-	var color := Color(0.3, 0.85, 1.0)
-	if pickup_kind == "relic":
-		color = Color(0.87, 0.44, 1.0)
-	elif pickup_kind == "ship_part":
-		color = Color(1.0, 0.82, 0.22)
 	var center := Vector2(0.0, sin(_age * 3.0) * 3.0)
+	var icon: Texture2D = null
+	if pickup_kind == "upgrade":
+		icon = UPGRADE_ICON
+	elif pickup_kind == "relic":
+		icon = AUGMENT_ICON
+	elif pickup_kind == "ship_part":
+		icon = SHIP_PART_ICONS[part_index % SHIP_PART_ICONS.size()]
+	if icon != null:
+		var size := icon.get_size() * ICON_SCALE
+		draw_texture_rect(icon, Rect2(center - size / 2.0, size), false)
+		return
+	var color := Color(1.0, 0.82, 0.22)  # ship part
 	draw_circle(center, 14.0, color)
 	draw_arc(center, 19.0, 0.0, TAU, 30, color.darkened(0.25), 2.0)
 
