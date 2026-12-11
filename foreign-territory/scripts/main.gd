@@ -3,7 +3,7 @@ extends Node2D
 const LEVEL_SCENE = preload("res://scenes/world_environment/level_template.tscn")
 
 @export var rooms_per_floor: int = 3
-@export var max_floors: int = 5
+@export var max_floors: int = 3
 @export var start_room_scene: PackedScene
 @export var boss_room_scene: PackedScene
 @export var room_scenes: Array[PackedScene] = []
@@ -102,10 +102,13 @@ func _show_menu() -> void:
 	menu = MainMenu.new()
 	menu_layer.add_child(menu)
 	menu.start_requested.connect(_start_run)
+	menu.start_requested.connect(_start_run)
+	AudioManager.play_menu_music()
 
 
 # creates a campaign or endless testing run using the same gameplay systems
 func _start_run(endless_mode: bool = false) -> void:
+	AudioManager.stop_music()
 	get_tree().paused = false
 	_endless_mode = endless_mode
 	if menu_layer != null and is_instance_valid(menu_layer):
@@ -434,7 +437,9 @@ func _finish_run(won: bool) -> void:
 	_run_ended = true
 	director.stop_run()
 	get_tree().paused = true
-	hud.show_run_end(won)
+	var outro := OutroCutscene.new()
+	add_child(outro)
+	outro.finished.connect(_show_menu)
 
 
 # removes old run scenes and HUD elements before restarting or returning
