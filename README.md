@@ -12,9 +12,9 @@ With limited equipment and no easy way home, the player must survive by salvagin
 ## Project Resources
  
 - [Web-playable version of our game](https://midnightnixs.itch.io/foreign-territory)
-- [Trailer](https://youtube.com/)
+- [Trailer](https://www.youtube.com/watch?v=vVIDZzZ7h5w)
 - [Press Kit](https://app.notion.com/p/ForeignTerritory-Press-Kit-56c8032671b48287910301d916588ce9?source=copy_link)
-- [Proposal](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing)
+- [Proposal](https://docs.google.com/document/d/1zNerCjyT2BCe7K0iUATEweij3GEUXgYMAHrn7VlxhLo/edit?usp=sharing)
 
 ## Gameplay Explanation
  
@@ -260,5 +260,368 @@ I added a new feature to the charger, which is a 'prepare' animation before char
  I used Claude to help find the files responsible for these issues and draft the pseudocode for the changes. I was then able to implement these changes in the correct files.
 
 #### Supporting Evidence
-- [Changes to enemies, skills UI, and projectiles](https://github.com/newongshea-wq/foreign_territory/commit/d4aa4f964066befd9e02bd00c2eab608ec87ab39) - Update enemy animations and attack mechanics
  
+- [Link] - Description of what this demonstrates.
+
+
+
+### Competency Claim: Versioning and Team Development Mastered
+
+**GitHub Username:** newongshea-wq  
+**Relevant Game System(s):** Repository management, gameplay systems, asset integration, team development
+
+#### Claim
+
+I am claiming Mastered in Versioning and Team Development for my work maintaining and integrating gameplay systems with the contributions of my teammates. Throughout development, I used version control to manage individual features, resolve conflicting implementations, establish repository standards, and recover from integration problems without rewriting shared history.
+
+#### Technical Approach
+
+I separated specific updates into separated commits with descriptions explaining their purpose. This made changes easier to review, integrate, and revert independen changes.
+
+When integrating branches, I considered how changes to individual files would affect systems that other team members had implemented. Simply accepting one version of a conflicting file could remove gameplay functionality, animations, sound effects, or other features.
+
+I also established a [.gitattributes configuration](https://github.com/newongshea-wq/foreign_territory/commit/41bc6b769139de74baad92def3eae8b3c2048669) to standardize Godot text files to LF while retaining CRLF for Windows scripts. Rather than repeatedly addressing unnecessary differences caused by inconsistent line endings, this establishes a repository-wide standard.
+
+#### Development and Iteration
+
+- [Game assets integration](https://github.com/newongshea-wq/foreign_territory/commit/ddc988a590ff076c612696afc57c00a36f5875c3): Integrated player and enemy assets while resolving conflicts with existing gameplay functionality.
+- [Aimed basic attacks](https://github.com/newongshea-wq/foreign_territory/commit/9d69bdbda42fcd85a6637be02b828b7c842891ea): Adapted the implementation to a newer version of main that introduced sound effects, custom testing settings, and HUD changes.
+- [Improved dynamic window scaling](https://github.com/newongshea-wq/foreign_territory/commit/c96b5b9ea6ddf3e6b2abc64844f6d28d89eb9888): Revised a teammate's window sizing implementation while preserving the other gameplay and interface changes.
+
+Another issue occurred when I accidentally merged a pull request into our original repository rather than our working fork. I [reverted the incorrect merge](https://github.com/hc-app/foreign_territory/commit/08a09702a60281f7463256629d85836d9a3d51cc) and corrected the pull request destination before [merging into the working repository](https://github.com/newongshea-wq/foreign_territory/commit/c5f37f3d60cffe727e7035e74791e39e4ea9a936).
+
+I chose to revert the merge rather than reset the repository or force-push because those alternatives could interfere with shared development history.
+
+#### Testing and Evaluation
+
+I used GitHub Desktop's change comparisons and repository history to examine overlapping modifications and identify which implementations needed to be retained.
+
+I confirmed that the incorrectly targeted pull request was reverted and that my feature branch was subsequently merged into the correct repository.
+
+The resulting history demonstrates that I was able to manage development beyond simply committing individual features. I addressed conflicts between independently developed systems and introduced preventative measures to reduce future integration problems.
+
+#### Your Contribution
+
+I managed the branches and commits for my gameplay contributions, directed the integration of overlapping implementations, established line-ending standards, and resolved the incorrectly targeted pull request.
+
+My teammates developed the assets, audio, enemy AI, and environments that needed to be integrated. I am not claiming authorship of those contributions.
+
+I used generative AI in order to help debug unknown errors as well as to help solve solely experience based or godot knowledge issues.
+
+#### Supporting Evidence
+
+- [Repository commit history](https://github.com/newongshea-wq/foreign_territory/commits/main/) — Progression of individual gameplay updates and collaborative development.
+- [Improved dash responsiveness](https://github.com/newongshea-wq/foreign_territory/commit/c6ccbb93dbdec09cf5a2b64e3bd63fe20f24c0fb) — Example of a focused gameplay adjustment involving both code and animation resources.
+- [Working repository pull request #4](https://github.com/newongshea-wq/foreign_territory/pull/4) — Integration of cursor aiming and other gameplay improvements.
+
+---
+
+### Competency Claim: Interaction Loops Mastered
+
+**GitHub Username:** newongshea-wq  
+**Relevant Game System(s):** Combat, experience, upgrades, augmentations, archetype progression, room progression, permanent progression
+
+#### Claim
+
+I am claiming Mastered in Interaction Loops for my design and development of the interconnected combat and progression loops in Foreign Territory. I developed these systems from the initial gameplay prototype and revised them throughout development to improve reward consistency, player agency, and build variety.
+
+#### Technical Approach
+
+I designed the game around several interaction loops occurring at different timescales:
+
+- Combat: Move, attack, dodge, observe combat feedback, and reposition.
+- Character progression: Defeat enemies, gain experience and rewards, improve the player's abilities, and face increasingly difficult encounters.
+- Room progression: Clear encounters, obtain rewards, unlock exits, and progress toward boss encounters and ship repair parts.
+- Permanent progression: Earn currency, purchase permanent upgrades, and begin subsequent runs with improved capabilities.
+
+These loops reinforce one another. Combat contributes toward progression, while progression changes how the player approaches subsequent combat.
+
+The reward system uses randomized choices, rarity, augmentation levels, and archetype requirements to create different builds between runs. Archetype ranks influence reward eligibility and weighting, while hybrid augmentations and unrestricted reward choices allow players to experiment outside their primary archetype.
+
+Relevant implementations include [run_progression.gd](foreign-territory/scripts/systems/run_progression.gd), [game_catalog.gd](foreign-territory/scripts/data/game_catalog.gd), [relic_controller.gd](foreign-territory/scripts/actors/relic_controller.gd), and [wave_director.gd](foreign-territory/scripts/systems/wave_director.gd).
+
+#### Development and Iteration
+
+My [initial progression implementation](https://github.com/newongshea-wq/foreign_territory/commit/93eb394e6f7526d7f5006af4bc05f561bf714d9d) established experience and reward acquisition. As the game expanded, I identified problems with relying too heavily on randomized rewards and abilities that were largely independent of one another.
+
+I introduced several changes to address these problems:
+
+- [Reward pity](https://github.com/newongshea-wq/foreign_territory/commit/9b1428384047658d1e600bdeb3f331d8fa1b2f0f): Increased reward chances following unsuccessful drops to reduce excessively long periods without progression.
+- [Archetype progression and reward weighting](https://github.com/newongshea-wq/foreign_territory/commit/b43a11b5b51fe5d6f7eb9a183124c3f8e9bd3eea): Encouraged players to develop synergistic builds rather than accumulate unrelated abilities.
+- [Guaranteed room augmentation progression](https://github.com/newongshea-wq/foreign_territory/commit/a46660e2899913a15546d704668e2a7098ab70dd): Ensured that clearing a combat room without an augmentation drop still provides an augmentation opportunity.
+- [Better level rewards](https://github.com/newongshea-wq/foreign_territory/commit/9339e1b7dc21797aaf0aad04a840c84b1de5f4ca): Introduced a stat upgrade selection on each level-up so that experience consistently leads to meaningful player decisions.
+
+I considered converting several automatic augmentations into manually activated abilities to increase player involvement. However, this would introduce additional input and cooldown management to a game that allows players to accumulate numerous augmentations.
+
+I instead introduced [optional cursor aiming](https://github.com/newongshea-wq/foreign_territory/commit/9d69bdbda42fcd85a6637be02b828b7c842891ea), allowing greater offensive control without removing automatic targeting or fundamentally changing the existing progression loops. Cursor aim was also implemented with the goal of giving players a way to target enemies that are higher priority to them specifically, rather than just the closest enemy.
+
+#### Testing and Evaluation
+
+During development, I identified issues with reward frequency, enemy difficulty, and the pacing of character progression. These observations informed the revisions described above.
+
+I also introduced [debug reward keybinds](https://github.com/newongshea-wq/foreign_territory/commit/58544b0158282f2f12bb728ffaa9737a36a73b3e), a [single-room wave testing mode](https://github.com/newongshea-wq/foreign_territory/commit/068dd269e0b554dfd9ad5a6d2e1fab8f5cf99ff9), and a [keybind to advance waves](https://github.com/newongshea-wq/foreign_territory/commit/40e4cc8bd6e6a31928395fdffe1bc7b5187efe14). These allow progression and combat interactions to be examined without repeatedly completing entire runs.
+
+The resulting progression structure reduces dependence on any single source of randomized rewards while retaining the variability expected from a roguelite.
+
+One remaining limitation is that the number of possible augmentation combinations makes comprehensive balancing difficult. Reward weighting and difficulty scaling would benefit from further playtesting across different builds.
+
+#### Your Contribution
+
+I directed the design and development of the combat and progression framework, including experience, reward selection, rarity, augmentation leveling, archetypes, pity mechanics, and room progression.
+
+My teammates contributed enemy behaviors, environment layouts, animations, audio, and other content that interacts with these systems.
+
+I used generative AI in order to help debug unknown errors as well as to help solve solely experience based or godot knowledge issues.
+
+#### Supporting Evidence
+
+- [Room entrances and five-floor progression](https://github.com/newongshea-wq/foreign_territory/commit/121f8c577f0b71b217334897051e27c4d0b85a52) — Establishment of the larger encounter and run progression loop.
+- [Archetype combat effects and hybrid augmentations](https://github.com/newongshea-wq/foreign_territory/commit/7ea768941d1e078a533888742478525012ec460d) — Interactions between character progression and combat.
+- [Archetype progression, reward UI, and inventory](https://github.com/newongshea-wq/foreign_territory/commit/b9deca74b569dd136db100409de54e21df90faa0) — Presentation of progression decisions and feedback to the player.
+
+---
+
+### Competency Claim: Code Standards and Review Developed
+
+**GitHub Username:** newongshea-wq  
+**Relevant Game System(s):** Gameplay architecture, augmentation systems, enemy types, documentation, code integration
+
+#### Claim
+
+I am claiming Developed in Code Standards and Review for my work maintaining understandable and extensible gameplay code, reviewing implementations from other team members, and adapting existing systems as the project increased in complexity.
+
+#### Technical Approach
+
+I separated gameplay configuration, progression rules, and runtime effects into distinct components.
+
+- [game_catalog.gd](foreign-territory/scripts/data/game_catalog.gd) contains definitions for augmentations, upgrades, rarity, and enemy pools.
+- [run_progression.gd](foreign-territory/scripts/systems/run_progression.gd) handles reward eligibility, selection, and progression.
+- [relic_controller.gd](foreign-territory/scripts/actors/relic_controller.gd) handles augmentation effects and their interactions with combat.
+- [game_hud.gd](foreign-territory/scripts/ui/game_hud.gd) handles the presentation of rewards and player information.
+
+This separation became particularly important when expanding the original collection of relics into archetypes and hybrid augmentations. It allowed reward definitions and eligibility rules to be expanded without duplicating the entire reward selection process for each ability.
+
+I also maintained descriptive identifiers and short explanatory comments above functions. When modifying existing code, I attempted to preserve the comment structure unless the functionality being described had changed.
+
+#### Development and Iteration
+
+The [initial game data and progression configuration](https://github.com/newongshea-wq/foreign_territory/commit/b3c7f0809eb4fc8fe982b488b5464c4f17f7f1de) established a centralized location for gameplay definitions that could be expanded throughout development.
+
+I later introduced [enemy type scaffolding](https://github.com/newongshea-wq/foreign_territory/commit/566118e4733999698a96202a50c592e1c47c8ebb) so that teammates could introduce thematic enemy types without needing to redesign the spawning framework.
+
+While reviewing the sound and procedural branch, I identified several structural and behavioral concerns:
+
+- Charging could potentially be represented as an enemy state rather than an independent enemy type.
+- Enemy movement prediction could be circumvented by rapidly alternating movement directions.
+- Repeated counting in the `should_stop` logic could potentially be replaced by tracking the relevant information more efficiently.
+- An unnecessary nested project directory complicated the repository structure.
+
+These were review observations and proposed improvements, rather than fixes that I necessarily implemented myself.
+
+I also applied code review practices during [asset integration](https://github.com/newongshea-wq/foreign_territory/commit/ddc988a590ff076c612696afc57c00a36f5875c3), examining how changes to actor scenes and animations interacted with existing gameplay logic.
+
+#### Testing and Evaluation
+
+The expansion of the augmentation system provides evidence that the original code organization could be adapted to significantly more complex requirements.
+
+The [archetype and hybrid augmentation implementation](https://github.com/newongshea-wq/foreign_territory/commit/7ea768941d1e078a533888742478525012ec460d) extends the existing gameplay framework rather than replacing it with separate progression implementations.
+
+I also examined file differences when integrating branches to identify unintended changes to existing functionality and documentation.
+
+A remaining limitation is that the augmentation controller has grown considerably as more effects have been introduced. Separating individual effects into additional components or resources could improve maintainability in future development.
+
+#### Your Contribution
+
+I directed the organization and maintenance of the gameplay systems I contributed, established their configuration structure, documented their functionality, and reviewed how other implementations interacted with them.
+
+I am not claiming authorship of my teammates' enemy AI, procedural generation, audio, or asset implementations.
+
+I used generative AI in order to help debug unknown errors as well as to help solve solely experience based or godot knowledge issues.
+
+#### Supporting Evidence
+
+- [Archetype progression and reward weighting](https://github.com/newongshea-wq/foreign_territory/commit/b43a11b5b51fe5d6f7eb9a183124c3f8e9bd3eea) — Adaptation of the existing data-driven progression structure.
+- [Repository line-ending standards](https://github.com/newongshea-wq/foreign_territory/commit/41bc6b769139de74baad92def3eae8b3c2048669) — Consistent formatting across development environments.
+- [Updated README documentation](https://github.com/newongshea-wq/foreign_territory/commit/659cc679b648b64b1efeffd246026eebcfbc277d) — Documentation of gameplay functionality and project structure.
+
+---
+
+### Competency Claim: Design Context Developed
+
+**GitHub Username:** newongshea-wq  
+**Relevant Game System(s):** Archetype design, augmentations, reward interface, combat controls, display scaling
+
+#### Claim
+
+I am claiming Developed in Design Context for adapting existing survival roguelite conventions, interface designs, and progression mechanics to the setting, platform, and intended player experience of Foreign Territory.
+
+#### Technical Approach
+
+Foreign Territory is a top-down survival roguelite about an alien attempting to survive an unfamiliar environment and recover the components necessary to repair its ship.
+
+I drew upon established survival roguelite conventions, including automatic combat, randomized rewards, increasing enemy difficulty, and permanent progression. However, I wanted the mechanics to reflect the setting and establish distinct approaches to gameplay.
+
+I reorganized the augmentation system around four thematic archetypes:
+
+- Scrap: Salvaged materials, armor, physical damage, and projectile modification.
+- Engineering: Automated weapons, drones, precision, and cooldown interactions.
+- Bio: Regeneration, infection, adaptation, and survival.
+- Energy: Plasma, electrical effects, shields, and burst damage.
+
+These archetypes connect mechanical progression with the premise of an alien surviving through salvage, technological integration, and adaptation. Their different mechanical identities also give players recognizable directions when developing a build.
+
+The archetypes and their interactions are defined in [game_catalog.gd](foreign-territory/scripts/data/game_catalog.gd) and [relic_controller.gd](foreign-territory/scripts/actors/relic_controller.gd).
+
+#### Development and Iteration
+
+The initial relic system consisted of largely independent abilities. I revised this through [archetype progression and reward weighting](https://github.com/newongshea-wq/foreign_territory/commit/b43a11b5b51fe5d6f7eb9a183124c3f8e9bd3eea) and [hybrid augmentations](https://github.com/newongshea-wq/foreign_territory/commit/7ea768941d1e078a533888742478525012ec460d) to establish stronger thematic and mechanical relationships.
+
+For the reward interface, I drew inspiration from League of Legends' ARAM Mayhem augmentation selection screen. I adapted its presentation of tall selectable cards, rarity indicators, and reroll functionality to our game's progression system. Our implementation also accommodates additional reward choices obtained through permanent upgrades.
+
+I also considered the amount of input expected from players in the survival roguelite genre. Automatic combat allows players to concentrate on movement and survival, but provides less direct offensive control. I introduced [toggleable cursor aiming](https://github.com/newongshea-wq/foreign_territory/commit/9d69bdbda42fcd85a6637be02b828b7c842891ea) to accommodate both approaches.
+
+The intended platform also influenced implementation decisions. Because the game needed to accommodate different computers and a browser build, I worked on [separating physical window dimensions from the gameplay viewport](https://github.com/newongshea-wq/foreign_territory/commit/c96b5b9ea6ddf3e6b2abc64844f6d28d89eb9888) so that monitor resolution would not unnecessarily alter the player's experience.
+
+#### Testing and Evaluation
+
+I evaluated the game's controls and presentation through development and adjusted them when changes to camera zoom and window sizing negatively affected readability and gameplay.
+
+For example, increased camera zoom made enemy nametags disproportionately large. I reduced their size, adjusted their positioning relative to health and armor bars, and subsequently addressed blurry text rendering.
+
+These revisions demonstrate that the visual presentation needed to be adapted to the actual gameplay context rather than treated independently from the camera and display systems.
+
+The resulting game retains recognizable survival roguelite conventions while adapting its progression, presentation, and controls to its own setting and intended experience.
+
+Further testing with different players and browser configurations would help establish whether these adaptations consistently achieve their intended effects.
+
+#### Your Contribution
+
+My original responsibilities included gameplay systems and art direction. I directed the thematic archetypes, augmentation design, reward interface, progression structure, and several revisions to combat controls and visual feedback.
+
+My teammates produced the final sprites, environments, animations, audio, and enemy content that contributed to the game's overall setting.
+
+I used generative AI in order to help debug unknown errors as well as to help solve solely experience based or godot knowledge issues.
+
+#### Supporting Evidence
+
+- [Reward interface and augmentation inventory](https://github.com/newongshea-wq/foreign_territory/commit/b9deca74b569dd136db100409de54e21df90faa0) — Adaptation of existing reward interface conventions.
+- [Reduced enemy nametag size](https://github.com/newongshea-wq/foreign_territory/commit/70c5bc2) — Adaptation of combat information to increased camera zoom.
+- [Adjusted enemy nametag positioning](https://github.com/newongshea-wq/foreign_territory/commit/2f47d0c) — Improved presentation based on visible combat information.
+- [Overhead text clarity fix](https://github.com/newongshea-wq/foreign_territory/commit/4f1d751) — Improved font rendering under camera scaling.
+
+## Leonardo Redivo
+ 
+### Main Role - Level and World Designer
+
+As a Level and World Designer, I created the rooms and levels used throughout the game. My position also entailed working closely with our Technical Artist, Paul, to create assets to be used in the levels.
+ 
+### Sub-Role - Player Onboarding and Tutorial Design
+
+I helped create messages to guide the player with controls and gameplay systems and design the HUD interface which the player interacts with.
+ 
+### Contributions outside of roles
+
+Outside of my role, I helped on the creation and implementation of assets for player and enemy projectiles. I, along with the entire team, also contributed to the design of the HUD and the player menu.
+ 
+### Joint contributions
+
+I worked alongside Paul Nguyen, our technical artist, on the creation and iteration of level scenes and assets for world design.
+
+I worked alongside Kevin Jia, our AI and Behavior designer, on tutorial and world narrative design, as well as HUD and player menu.
+
+ 
+### Competency Claim: Versioning and Team Development - Developed
+ 
+**GitHub Username:** [leoredivo](https://github.com/leoredivo)
+**Relevant Game System(s):** Git, Communication, Versioning
+
+#### Claim
+
+I am claiming Developed on Versioning and Team Development as I worked with git throughout the entire length of the project to synchronize and coordinate progress and changes with my teammates. I have created a separate branched 'level-design' and have both merged changes to and from it to update the project and keep the version I was working on up to date. 
+
+#### Technical Approach
+
+Since my work was mostly aesthetic, it didn't directly conflict with the rest of the game, of which my teammates were working on, so most of my work was done in a branch that was isolated from other changes. Then, once my changes were ready to be shared with my teammates, I would push them to the branch, update the branch to the latest version of the game, and merge it with the main branch.
+
+#### Development and Iteration
+
+Over the course of the project, I utilized git to share my work and receive feedback from my teammates on the scenes for the level design. I used git as a tool to help the iterative process of creating scenes for the rooms in the levels.
+
+#### Testing and Evaluation
+
+I attempted to only commit and push changes that had already been tested, or resolved conflicts, however, there were times where changes had unexpected behavior. Two examples are when I pushed a conflict I thought was resolved and when I had to add collision to one of the assets of a level. In both cases, I had to push a commit to fix the issues.
+ 
+#### Your Contribution
+
+I have extensive experience with git and GitHub throughout both my Undergrad and Graduate School, therefore I was able to utilize the tool without any assistance from team members.
+
+#### Supporting Evidence
+ 
+- [First Commit](https://github.com/newongshea-wq/foreign_territory/commit/729ff249f489aa22557e82ec4193ac548fc6e492) - The first level I designed and showed my groupmates. Note, the commit was done much after I received feedback, since the level was originally shared in a discord call instead of via git
+- [Fixing Conflict Error](https://github.com/newongshea-wq/foreign_territory/commit/c76e7b964d7248dd4ea6626a69710d649eb2ea7f) - The previous commit had conflicts that were poorly resolved, so in this commit I fixed the conflict errors.
+- [Merge](https://github.com/newongshea-wq/foreign_territory/commit/15daecfed077674fdf45bcb0db7c868c6ce5727a) - Merging main into my branch to update my stale local repository.
+
+### Competency Claim: Interaction Design - Mastered
+ 
+**GitHub Username:** [leoredivo](https://github.com/leoredivo)
+
+**Relevant Game System(s):** Level Design, Attack Animation
+ 
+#### Claim
+
+I claim Mastery on Interaction Design based on my work on designing scenes for the levels, as well as my small contribution to tutorial design and projectile animation. The levels are how we set up the environment and world building for the game, and one of the ways to show the player's progress through the narrative. I am claiming to be able to create pixel-art assets and to be able to build a scene with said assets to create a game level. I am also claiming to have mastery over Godot's scene building tools and over LibreSprite's asset creation tools.
+ 
+#### Technical Approach
+
+ To create each scene, which was what each room that the game took place in was, we decided to create one scene as a template, where all room scenes inherit that template, and create all rooms in a level in that template. This way, there is continuity between rooms and it makes it simple to edit rooms, since one edit in this template affects all rooms automatically. 
+#### Development and Iteration
+
+First we needed a base prototype from which to start designing the level and the other aesthetic decisions from. Before we even started on working on the level, my group had a meeting where we discussed the theme of each level and where each level would take place. Originally, we decided to go with a suburban first level, where our protagonist would be placed in a city's suburbs. However, our technical artist was in charge of creating the assets for this level. To parallelize this process, I proceeded to use AI to generate place holder assets and created a scene that would be where one room of the level would take place.
+
+After this was created, I showed my progress in another meeting with my groupmates. We came to a decision that while the scene was a good proof of concept, it needed to contain more empty space for the player model to move in. At this point, Paul had generated the assets, therefore I could take advantage of that and create a scene with the new assets. After creating the new scene and meeting with Paul, we agreed that the scene I had created wasn't utilizing the checkerboard style grass as Paul had originally envisioned. To prevent this from happening again, we traded tasks for a brief period of time. This is when I became in charge of setting projectile and impact assets for the enemies and the player.
+
+The process of setting these projectiles was fairly simple, it only required small code changes to the foreign-territory/scripts/actors/enemy.gd and foreign-territory/scripts/actors/projectile.gd files, and picking a projectile and impact asset from the Pixel Projectiles assets. Once Paul finished implementing level 1, I was able to draw on it to create levels 2 and 3. During this period I also learned how to create assets in LibreSprite to use for the second level rooms. One issue we faced with these rooms was that the collision was not originally set for the walls in the room, allowing the player and enemies to phase through it. Once the collision was set, another problem appeared where enemies would get stuck in the corners of the room. To fix this issue, I chose to remove some of the elements in the scene that were causing the enemies to get stuck.
+#### Testing and Evaluation
+
+Most of the testing for the scenes was done in-game rather then in debug mode, since I needed to test for any shortcomings like phasing, whether or not the player was able to see where the tiles ended, and how the level looked with the respective zoom level. At first, we needed to test a lot of different iterations of the same room with different scales since the Zoom changed based on the assets, however, it also affected the room scene. 
+
+#### Your Contribution
+
+I created and designed the prototype levels and all of the rooms for levels 2 and 3. I received help from Paul for implementing level 1 and teaching me how to use LibreSprite. I used generative AI as a tutorial tool to teach me how to use the Godot Scene editor.
+#### Supporting Evidence
+ 
+-  [First Commit](https://github.com/newongshea-wq/foreign_territory/commit/729ff249f489aa22557e82ec4193ac548fc6e492) - The first level I designed and showed my groupmates. Note, the commit was done much after I received feedback, since the level was originally shared in a discord call instead of via git
+- [Prototype Scene](https://github.com/newongshea-wq/foreign_territory/commit/f132165fd7d9f6483657264a2d437dddadbc1697) - The first room designed with the assets designed by Paul
+- [Projectiles](https://github.com/newongshea-wq/foreign_territory/commit/f66a2dbe65f77aa3dd43ec841c594bac1619166f) - Adding projectiles for first level.
+- [New Levels](https://github.com/newongshea-wq/foreign_territory/commit/465a8ceb8ef8c48bfe65d2a8bba0d4d0cb9272b6) - My work for levels 2 and 3 including new assets.
+- [Fixing Collisions](https://github.com/newongshea-wq/foreign_territory/commit/76ca132f0731ce26c54ae8ea8d8b9ca1736bca66) - Removing elements from the scene to prevent enemies from getting stuck
+
+
+
+### Competency Claim: Evaluation and Iteration - Developed
+ 
+**GitHub Username:** [leoredivo](https://github.com/leoredivo)
+
+**Relevant Game System(s):** Tutorial Design, User Interface
+ 
+#### Claim
+
+I claim Developed on Evaluation and Iteration based on my work on the tutorial messages. The tutorial messages are how the game teaches the player its controls and mechanics while they play, instead of in a separate tutorial level. When I built the first version, my teammates had already added some instructions to the HUD. So, my goal was to either make those instructions more visible or add information that had yet to be added. To do that I took an iterative process where I built different versions and played the game to see how the messages actually behaved, and changed the system to fix them. I was also responsible for gathering feedback during the game festival event on Monday, so I was able to observe player onboarding and what each player struggled with. I am claiming to be able observe and evaluate the information the game is providing a player and change that process so that it is clearer.
+ 
+#### Technical Approach
+
+The tutorial system lives in the HUD. Any part of the game can ask for a message by calling [`show_tutorial()`](https://github.com/newongshea-wq/foreign_territory/blob/main/foreign-territory/scripts/ui/game_hud.gd#L282-L290) with an id, the text, and an optional input action. Messages go into a queue and are shown one at a time for 7 seconds each by [`_show_next_tutorial()`](https://github.com/newongshea-wq/foreign_territory/blob/main/foreign-territory/scripts/ui/game_hud.gd#L294-L303). Messages, so far, appear in three different scenarios: when a player reaches certain rooms, like controls in the starting room; when certain events happen, like when ship parts are dropped; and when certain enemies appear, like bosses. I also made a [`TutorialTrigger`](https://github.com/newongshea-wq/foreign_territory/blob/main/foreign-territory/scripts/world/tutorial_trigger.gd) area that can be placed directly in a room scene in the editor. It shows its message when the player walks into it, which is how the welcome message in [level0](https://github.com/newongshea-wq/foreign_territory/blob/main/foreign-territory/scenes/world_environment/level0.tscn) works.
+
+#### Development and Iteration
+
+My first iteration of the tutorial had four separate messages in the starting room: one for moving, one for dashing, one for switching aim, and one for using the doors. When I played through the game to test it, I noticed three problems. The first problem was that the messages were showing up in the wrong room. Four messages at 7 seconds each meant almost 30 seconds of text. In a normal playthrough, a player would be well into the second room before the all the messages would finish appearing. To fix this I combined these messages into one single message, so the player can receive all of the information quickly. The second problem was that messages were easy to miss since the message box was at the top of the screen. To fix this, I repositioned the box lower so that it is better located for the player. The third problem was that once a player understood a message, it still stayed on screen for its full time, covering part of the game. To fix this, once the player pressed the button the message was about, the message would go away. 
+#### Testing and Evaluation
+
+Most of the testing was done by playing the game from the start of a run, the same way a new player would. I checked that each message appeared in the right room and that it was visible while I was focused on combat. I also checked that it disappeared at the right time. I used the debug key to reset the messages between runs, and the team's debug keys for advancing waves to quickly reach bosses and later rooms to check those messages. I also tested some edge cases like opening a menu while a message was showing, triggering the same message twice, and leaving a room in the middle of a message. One shortcoming is that the message text is written by hand. If the controls were ever changed, the text would need to be updated manually. 
+
+#### Your Contribution
+
+I designed and implemented the tutorial message system, including the message box in the HUD, the message queue, saving which messages were seen, the `TutorialTrigger` area, and the messages themselves. The HUD, save system and enemy code that I added the messages to were written by my groupmates. I used generative AI to help me write the code for the tutorial system, and then tested and revised it myself based on how it played.
+#### Supporting Evidence
+ 
+-  [Tutorial Commit](https://github.com/newongshea-wq/foreign_territory/commit/44d0bd4fb08e3fbdf3c59d04bee91d1c9591da0d) - All of the changes to create the tutorial system.

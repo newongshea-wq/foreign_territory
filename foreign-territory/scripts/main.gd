@@ -3,7 +3,7 @@ extends Node2D
 const LEVEL_SCENE = preload("res://scenes/world_environment/level_template.tscn")
 
 @export var rooms_per_floor: int = 3
-@export var max_floors: int = 5
+@export var max_floors: int = 3
 @export var start_room_scene: PackedScene
 @export var boss_room_scene: PackedScene
 @export var room_scenes: Array[PackedScene] = []
@@ -14,6 +14,8 @@ const LEVEL_SCENE = preload("res://scenes/world_environment/level_template.tscn"
 @export var relic_reward_share: float = 0.30
 @export_range(0.0, 0.05, 0.0005) var pity_increase_per_kill: float = 0.003
 @export_range(1, 200) var pity_guarantee_kills: int = 25
+# cutscene :P
+@export var play_intro: bool = true
 
 var menu: MainMenu
 var menu_layer: CanvasLayer
@@ -35,12 +37,16 @@ var _pending_exit_position: Vector2
 var _pending_exit_direction: String = "right"
 
 
-# creates the input actions and opens the main menu
+# creates input action then intro
 func _ready() -> void:
 	_setup_input()
-	_show_menu()
-
-# defines movement and dashing without editing the team's input settings
+	if play_intro:
+		var intro := IntroCutscene.new()
+		add_child(intro)
+		intro.finished.connect(_show_menu)
+	else:
+		_show_menu()
+# define movement and dashing w/o editing team's input settings
 func _setup_input() -> void:
 	var controls := {
 		"move_left": [KEY_A, KEY_LEFT],
@@ -96,10 +102,12 @@ func _show_menu() -> void:
 	menu = MainMenu.new()
 	menu_layer.add_child(menu)
 	menu.start_requested.connect(_start_run)
+	AudioManager.play_menu_music()
 
 
 # creates a campaign or endless testing run using the same gameplay systems
 func _start_run(endless_mode: bool = false) -> void:
+	AudioManager.stop_music()
 	get_tree().paused = false
 	_endless_mode = endless_mode
 	if menu_layer != null and is_instance_valid(menu_layer):
@@ -421,14 +429,21 @@ func _on_run_won() -> void:
 	_finish_run(true)
 
 
-# freezes the finished run and displays restart/menu options
+# freezes finished run, plays cutscene if win
 func _finish_run(won: bool) -> void:
 	if _run_ended:
 		return
 	_run_ended = true
 	director.stop_run()
 	get_tree().paused = true
-	hud.show_run_end(won)
+	if won:
+		var outro := OutroCutscene.new()
+		add_child(outro)
+		outro.finished.connect(_show_menu)
+	else:
+		var deathscreen := DeathScreenCutscene.new()
+		add_child(deathscreen)
+		deathscreen.finished.connect(_show_menu)
 
 
 # removes old run scenes and HUD elements before restarting or returning
