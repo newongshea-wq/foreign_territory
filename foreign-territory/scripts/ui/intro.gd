@@ -35,7 +35,7 @@ var _skipped: bool = false
 var _done: bool = false
 
 
-# builds the black screen and starts the script
+# black screen
 func _ready() -> void:
 	layer = 100
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -66,7 +66,7 @@ func _ready() -> void:
 	_play()
 
 
-# runs every beat in order, then hands off to the title screen
+# every beat in order then hands off to title screen
 func _play() -> void:
 	await _wait(0.8)
 	for step: Dictionary in LINES:
@@ -101,3 +101,84 @@ func _type_line(step: Dictionary) -> void:
 	await _wait_or_advance(float(step.get("hold", LINE_HOLD)))
 	_label.visible_characters = 0
 	await _wait(0.3)
+
+
+# crash landing. white, hold, then fade to black
+func _flash() -> void:
+	_label.visible_characters = 0
+	await _wait(0.4)
+	if _skipped:
+		return
+	AudioManager.play_sfx("crash")
+	_background.color = Color.WHITE
+	await _wait(0.6)
+	var tween := create_tween()
+	tween.tween_property(_background, "color", Color.BLACK, 2.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	while tween.is_running() and not _skipped:
+		await get_tree().process_frame
+	tween.kill()
+	_background.color = Color.BLACK
+	await _wait(1.0)
+
+
+# switches between centered wrapping text and the run-off-screen line
+func _set_overflow(on: bool) -> void:
+	if on:
+		_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+		_label.clip_text = true
+		_label.offset_left = SIDE_MARGIN
+		_label.offset_right = 0.0
+	else:
+		_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_label.clip_text = false
+		_label.offset_left = SIDE_MARGIN
+		_label.offset_right = -SIDE_MARGIN
+
+
+# build title then fade away to reveal
+func _finish() -> void:
+	if _done:
+		return
+	_done = true
+	_label.visible = false
+	_hint.visible = false
+	_background.color = Color.BLACK
+	_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	finished.emit()
+	var tween := create_tween()
+	tween.tween_property(_background, "modulate:a", 0.0, 1.5)
+	await tween.finished
+	queue_free()
+
+
+# couple second delay unless cutscene was skipped
+func _wait(seconds: float) -> void:
+	var elapsed := 0.0
+	while elapsed < seconds and not _skipped:
+		await get_tree().process_frame
+		elapsed += get_process_delta_time()
+
+
+# _wait but any key advances
+func _wait_or_advance(seconds: float) -> void:
+	_advance = false
+	var elapsed := 0.0
+	while elapsed < seconds and not _skipped and not _advance:
+		await get_tree().process_frame
+		elapsed += get_process_delta_time()
+	_advance = false
+
+
+# any key click advances, Esc skips everything
+func _input(event: InputEvent) -> void:
+	if _done or not event.is_pressed() or event.is_echo():
+		return
+	if not (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton):
+		return
+	if event is InputEventKey and event.physical_keycode == KEY_ESCAPE:
+		_skipped = true
+	else:
+		_advance = true
+	get_viewport().set_input_as_handled()
