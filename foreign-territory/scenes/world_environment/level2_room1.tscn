@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dsca73q03c4lq"]
+
+[ext_resource type="PackedScene" uid="uid://cau7iqxhtnmxx" path="res://scenes/world_environment/level2_template.tscn" id="1_45pst"]
+
+[node name="LevelTemplate2" unique_id=580886146 instance=ExtResource("1_45pst")]
+
+[node name="BoundsGuide" parent="." index="14" unique_id=248962163]
+offset_top = -189.0
+offset_bottom = 240.0
+
+[node name="ExitGuide" parent="." index="15" unique_id=1496947156]
+offset_left = 341.0
+offset_top = 18.0
+offset_right = 355.0
+offset_bottom = 76.0
+
+[node name="PlayerSpawn" parent="." index="16" unique_id=143385067]
+position = Vector2(41, -184)

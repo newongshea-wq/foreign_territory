@@ -7,6 +7,8 @@ const LEVEL_SCENE = preload("res://scenes/world_environment/level_template.tscn"
 @export var start_room_scene: PackedScene
 @export var boss_room_scene: PackedScene
 @export var room_scenes: Array[PackedScene] = []
+@export var floor2_room_scenes: Array[PackedScene] = []
+@export var floor3_room_scenes: Array[PackedScene] = []
 @export var normal_drop_chance: float = 0.025
 @export var elite_drop_chance: float = 0.18
 @export var relic_reward_share: float = 0.30
@@ -155,18 +157,27 @@ func _on_pause_requested() -> void:
 func _restart_run() -> void:
 	_start_run(_endless_mode)
 
+# returns the room list for a floor, falling back to the floor 1 rooms
+func _rooms_for_floor(floor_number: int) -> Array[PackedScene]:
+	if floor_number == 2 and not floor2_room_scenes.is_empty():
+		return floor2_room_scenes
+	if floor_number == 3 and not floor3_room_scenes.is_empty():
+		return floor3_room_scenes
+	return room_scenes
 
 # loads a room beside the previous doorway without resetting the player to center
-func _load_room(room_index: int, exit_position: Vector2 = Vector2.ZERO, exit_direction: String = "right") -> void:
+func _load_room(room_index: int, exit_position: Vector2 = Vector2.ZERO, exit_direction: String = "right", floor_number: int = 1) -> void:
 	var room_scene: PackedScene = LEVEL_SCENE
 	if room_index == 0 and start_room_scene != null:
 		room_scene = start_room_scene
 	elif room_index == rooms_per_floor and boss_room_scene != null:
 		room_scene = boss_room_scene
-	elif room_index > 0 and not room_scenes.is_empty():
-		var scene_index := (room_index - 1) % room_scenes.size()
-		if room_scenes[scene_index] != null:
-			room_scene = room_scenes[scene_index]
+	elif room_index > 0:
+		var rooms := _rooms_for_floor(floor_number)
+		if not rooms.is_empty():
+			var scene_index := (room_index - 1) % rooms.size()
+			if rooms[scene_index] != null:
+				room_scene = rooms[scene_index]
 	var next_world := room_scene.instantiate() as Node2D
 	if next_world == null:
 		push_error("Room scene must have a Node2D root")
@@ -383,7 +394,7 @@ func _on_room_change_requested(next_floor: int, next_room: int) -> void:
 func _enter_next_room(next_floor: int, next_room: int) -> void:
 	if _run_ended:
 		return
-	_load_room(next_room, _pending_exit_position, _pending_exit_direction)
+	_load_room(next_room, _pending_exit_position, _pending_exit_direction, next_floor)
 	director.begin_room(next_floor, next_room)
 	_transitioning = false
 
