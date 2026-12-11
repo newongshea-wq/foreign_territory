@@ -76,7 +76,7 @@ The following environments and enemy identities are the current design direction
 | Floor | Environment | Enemy types | Boss |
 | --- | --- | --- | --- |
 | 1 | Suburban Crashsite | Feral Dog, Archer | Executioner |
-| 2 | Downtown | Rat, Charger, Downtown Thief | Rat King |
+| 2 | Downtown | Rat, Charger, Mage | Rat King |
 | 3 | Farmland | Crow Murder, Mole | Scarecrow |
 | 4 | Old Depot | Patrol Drone, Repair Bot, Riot Bot | The Warden |
 | 5 | Nuclear Bunker | Irradiated Roach, Security Turret, irradiated variants of earlier enemies | ATLAS |

@@ -13,7 +13,9 @@ const SPRITE_SCENES := {
 	"executioner": "res://scenes/actors/executioner.tscn",
 	"charger": "res://scenes/actors/charger.tscn",
 	"rat": "res://scenes/actors/rat.tscn",
-	"rat_king": "res://scenes/actors/rat.tscn", 
+	"rat_king": "res://scenes/actors/rat.tscn",
+	"sniper": "res://scenes/actors/archmage.tscn", 
+	"mage": "res://scenes/actors/mage.tscn", 
 }
 
 # shadow per enemy type: [down, half width, half height] in pixels
@@ -22,7 +24,7 @@ const SHADOWS := {
 	"irradiated_dog": [8, 10, 2],
 	"archer": [8, 10, 3],
 	"irradiated_archer": [11, 7, 3],
-	"charger": [22, 11, 5],
+	"charger": [16, 11, 5],
 	"executioner": [20, 14, 4],
 }
 
@@ -55,6 +57,22 @@ const PROJECTILE_STYLES := {
 		"impact_frames": 6,
 		"impact_fps": 18.0,
 		"scale": 2.0,
+	},
+	"sniper": {
+		"texture": "res://assets/projectiles/Energy_Orb_White_16_Right.png",  # CHANGED: strip, not the full sheet
+		"frames": 6,
+		"fps": 12.0,
+		"impact": "res://assets/projectiles/Energy_Hit_White_16_Right.png",
+		"impact_frames": 5,
+		"impact_fps": 18.0,
+	},
+	"mage": {  # change "mage" to the same id as in SPRITE_SCENES
+		"texture": "res://assets/projectiles/Energy_Orb_Blue_16_Right.png",  # CHANGED: strip, not the full sheet
+		"frames": 6,
+		"fps": 12.0,
+		"impact": "res://assets/projectiles/Energy_Hit_Blue_16_Right.png",
+		"impact_frames": 5,
+		"impact_fps": 18.0,
 	},
 }
 var _hurt_cooldown: float = 0.0
@@ -446,6 +464,7 @@ func _process_sniper(delta: float, to_player: Vector2, distance: float) -> void:
 			if _sniper_timer <= 0.0:
 				var bullet_speed: float = float(GameData.setting("bullet_speed", SNIPER_HARD_SPEED if GameData.is_hard_mode() else SNIPER_SPEED))
 				_fire_projectile(_sniper_direction, bullet_speed, 3.0)
+				_play_once("attack")
 				_sniper_state = SniperState.RECOVER
 				_sniper_timer = SNIPER_COOLDOWN
 		SniperState.RECOVER:
