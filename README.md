@@ -171,7 +171,7 @@ I am claiming Mastery in Interaction Design for making significant adjustments t
 
 ##### HUD Changes
 
-Health was previously shown as a bar, but now it is shown as hearts that fill in quarter steps. This way, the health status can be noticeable without reading [LINK: game_hud.gd _update_hearts]
+Health was previously shown as a bar, but now it is shown as hearts that fill in quarter steps. This way, the health status can be noticeable without reading [LINK: game_hub.gd](foreign-territory/scripts/ui/game_hud.gd). The XP and dash cooldown still uses bars, but they have short labels next to them so players are aware of the information that is laid out in front of them.
 
 <img width="703" height="413" alt="Screenshot 2026-12-11 at 12 14 02 PM" src="https://github.com/user-attachments/assets/e60ea2b9-74e9-4f4e-b69d-af9ae4a15690" />
 
