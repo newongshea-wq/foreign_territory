@@ -14,7 +14,7 @@ const SHIP_PART_ICONS := [
 	preload("res://assets/drops/BarMithril.png"), 
 ]
 var part_index: int = 0  # which boss part this is (main.gd sets it)
-const ICON_SCALE := 1.0  
+const ICON_SCALE := 1.5
 
 # enables collection when the player touches the reward
 func _ready() -> void:

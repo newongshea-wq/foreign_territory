@@ -68,20 +68,22 @@ const PROJECTILE_STYLES := {
 		"scale": 2.0,
 	},
 	"sniper": {
-		"texture": "res://assets/projectiles/Energy_Orb_White_16_Right.png",  # CHANGED: strip, not the full sheet
+		"texture": "res://assets/projectiles/Energy_Orb_Red_16_Right.png", 
 		"frames": 6,
 		"fps": 12.0,
-		"impact": "res://assets/projectiles/Energy_Hit_White_16_Right.png",
+		"impact": "res://assets/projectiles/Energy_Hit_Red_16_Right.png",
 		"impact_frames": 5,
 		"impact_fps": 18.0,
+		"scale": 2.0,
 	},
 	"mage": {  # change "mage" to the same id as in SPRITE_SCENES
-		"texture": "res://assets/projectiles/Energy_Orb_Blue_16_Right.png",  # CHANGED: strip, not the full sheet
+		"texture": "res://assets/projectiles/Energy_Orb_Orange_16_Right.png", 
 		"frames": 6,
 		"fps": 12.0,
-		"impact": "res://assets/projectiles/Energy_Hit_Blue_16_Right.png",
+		"impact": "res://assets/projectiles/Energy_Hit_Orange_16_Right.png",
 		"impact_frames": 5,
 		"impact_fps": 18.0,
+		"scale": 2.0,
 	},
 }
 var _hurt_cooldown: float = 0.0
@@ -564,7 +566,7 @@ func _draw() -> void:
 		radius = 32.0
 	if SHADOWS.has(enemy_type):  # hand-tuned shadow for this enemy type
 		var s: Array = SHADOWS[enemy_type]
-		var grow := ELITE_SCALE if tier == "elite" else 1.0  # NEW: bigger shadow for elites
+		var grow := ELITE_SCALE if tier == "elite" else 1.0
 		_draw_pixel_shadow(Vector2(0, round(s[0] * grow)), int(s[1] * grow), int(s[2] * grow))
 	else:  # everyone else: shadow based on size
 		_draw_pixel_shadow(Vector2(0, round(radius * 0.5)), int(radius * 0.7), int(radius * 0.2) + 1)

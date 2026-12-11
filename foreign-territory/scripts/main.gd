@@ -270,6 +270,7 @@ func _spawn_pickup(kind: String, spawn_position: Vector2) -> void:
 		return
 	var pickup := RewardPickup.new()
 	pickup.pickup_kind = kind
+	pickup.part_index = director.floor_number - 1
 	world.add_child(pickup)
 	pickup.global_position = spawn_position
 	pickup.collected.connect(_on_pickup_collected)

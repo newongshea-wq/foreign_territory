@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdhevymvrvylj"
-path="res://.godot/imported/Energy_Hit_Blue_16_Right.png-7c7d99e6f2d0f0c18ea30cd8bcba9a7c.ctex"
+uid="uid://b4yjainuwkm5x"
+path="res://.godot/imported/Energy_Orb_Orange_16_Right.png-5be926407d13fa9b2e2001d63e86470b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/projectiles/Energy_Hit_Blue_16_Right.png"
-dest_files=["res://.godot/imported/Energy_Hit_Blue_16_Right.png-7c7d99e6f2d0f0c18ea30cd8bcba9a7c.ctex"]
+source_file="res://assets/projectiles/Energy_Orb_Orange_16_Right.png"
+dest_files=["res://.godot/imported/Energy_Orb_Orange_16_Right.png-5be926407d13fa9b2e2001d63e86470b.ctex"]
 
 [params]
 

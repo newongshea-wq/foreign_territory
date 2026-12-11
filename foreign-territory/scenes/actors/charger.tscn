@@ -228,6 +228,6 @@ animations = [{
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1591518945]
 position = Vector2(0, -6)
-scale = Vector2(1.5, 1.5)
+scale = Vector2(1.7, 1.7)
 sprite_frames = SubResource("SpriteFrames_0udph")
 animation = &"attack"
