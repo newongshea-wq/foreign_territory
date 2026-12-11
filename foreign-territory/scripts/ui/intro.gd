@@ -4,7 +4,7 @@ class_name IntroCutscene
 # emitted when the last line is done; the title screen should be built at this moment
 signal finished
 
-const YELLOW := Color(1.0, 0.95, 0.50)
+#const YELLOW := Color(1.0, 0.95, 0.50)
 const GREEN := Color(0.22, 1.0, 0.42)
 const WHITE := Color(1.0, 1.0, 1.0)
 const FONT_SIZE := 60
@@ -16,9 +16,12 @@ const BLIP_SOUND := "text_blip"
 
 # one entry per beat; text lines or the crash flash
 const LINES := [
-	{"text": "IN A GALAXY... NOT SO FAR AWAY", "color": YELLOW},
+	{"text": "*IN A GALAXY... NOT SO FAR AWAY*", "color": WHITE},
 	{"text": "ENGINE MALFUNCTION... ENGINE MALFUNCTION... ENGINE MALFUNCTION...", "color": GREEN},
 	{"text": "358 DO YOU READ, 358. ANYONE?", "color": WHITE},
+	{"text": "ALTITUDE: 50 JUMPS..", "color": GREEN},
+	{"text": "ALTITUDE: 30 JUMPS..", "color": GREEN},
+	{"text": "ALTITU-", "color": GREEN},
 	{"flash": true},
 	{"text": "UGH", "color": WHITE, "speed": 3.0, "hold": 1.0},
 	{"text": "WHERE... AM I?", "color": WHITE},
