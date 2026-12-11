@@ -168,6 +168,24 @@ I used Claude to explain the best merge workflow for Github Desktop and to help 
 I am claiming Mastery in Interaction Design for making significant adjustments to the HUD and UI, laying out the structure for 'level.template.tscn' and room scenes, and adjusting room exits to enhance the user experience. I also made sure that the pixel art and text stayed consistent for various screen sizes.
  
 #### Technical Approach
+
+##### HUD Changes
+
+<img width="703" height="413" alt="Screenshot 2026-12-11 at 12 14 02 PM" src="https://github.com/user-attachments/assets/e60ea2b9-74e9-4f4e-b69d-af9ae4a15690" />
+
+<img width="1446" height="811" alt="Screenshot 2026-12-11 at 12 14 22 PM" src="https://github.com/user-attachments/assets/26d4b60e-3f1d-4b1d-b2c0-14adcac69666" />
+
+
+##### UI Changes
+
+<img width="613" height="342" alt="Screenshot 2026-12-11 at 12 10 10 PM" src="https://github.com/user-attachments/assets/cc317fc8-fd01-4b50-85fb-ed4b85bbcd8a" /> 
+
+<img width="1281" height="733" alt="Screenshot 2026-12-11 at 12 13 06 PM" src="https://github.com/user-attachments/assets/0cf60f37-b7e3-4dc3-b0af-b229bae8d654" />
+
+<img width="358" height="416" alt="Screenshot 2026-12-11 at 12 14 36 PM" src="https://github.com/user-attachments/assets/e99e8c39-3939-4ff7-a47c-bbf8902d38e8" />
+
+<img width="1208" height="820" alt="Screenshot 2026-12-11 at 12 14 55 PM" src="https://github.com/user-attachments/assets/46910679-fc20-472a-adbc-6b0676a9d72b" />
+
  
 #### Development and Iteration
  
