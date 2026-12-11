@@ -102,7 +102,6 @@ func _show_menu() -> void:
 	menu = MainMenu.new()
 	menu_layer.add_child(menu)
 	menu.start_requested.connect(_start_run)
-	menu.start_requested.connect(_start_run)
 	AudioManager.play_menu_music()
 
 
@@ -430,16 +429,21 @@ func _on_run_won() -> void:
 	_finish_run(true)
 
 
-# freezes the finished run and displays restart/menu options
+# freezes finished run, plays cutscene if win
 func _finish_run(won: bool) -> void:
 	if _run_ended:
 		return
 	_run_ended = true
 	director.stop_run()
 	get_tree().paused = true
-	var outro := OutroCutscene.new()
-	add_child(outro)
-	outro.finished.connect(_show_menu)
+	if won:
+		var outro := OutroCutscene.new()
+		add_child(outro)
+		outro.finished.connect(_show_menu)
+	else:
+		var deathscreen := DeathScreenCutscene.new()
+		add_child(deathscreen)
+		deathscreen.finished.connect(_show_menu)
 
 
 # removes old run scenes and HUD elements before restarting or returning
