@@ -78,6 +78,67 @@ Acquiring or leveling up an augmentation increases the rank of its primary arche
 
 Elite enemies and bosses award persistent currency, which can be spent in the main menu on starting damage, health, movement speed, attack speed, luck, extra reward choices, and additional rerolls. Purchased upgrades and unspent currency are saved locally between sessions.
 
-## Running & Testing
+### Running & Testing
 
 Open `project.godot` in Godot 4 (the current project configuration targets 4.7) and press **F5**. Use Campaign to test room and floor progression, or Endless Waves to test combat, scaling, and augmentation builds.
+
+## Team Member Contributions
+ 
+## Team Member 1
+ 
+### Main Role
+ 
+### Sub-Role
+ 
+### Contributions outside of roles
+ 
+### Joint contributions
+ 
+### Competency Claim: [Name of Competency] [Level]
+ 
+**GitHub Username:**
+**Relevant Game System(s):**
+ 
+#### Claim
+ 
+#### Technical Approach
+ 
+#### Development and Iteration
+ 
+#### Testing and Evaluation
+ 
+#### Your Contribution
+ 
+#### Supporting Evidence
+ 
+- [Link] - Description of what this demonstrates.
+ 
+## Team Member 2
+ 
+### Main Role
+ 
+### Sub-Role
+ 
+### Contributions outside of roles
+ 
+### Joint contributions
+ 
+### Competency Claim: [Name of Competency] [Level]
+ 
+**GitHub Username:**
+**Relevant Game System(s):**
+ 
+#### Claim
+ 
+#### Technical Approach
+ 
+#### Development and Iteration
+ 
+#### Testing and Evaluation
+ 
+#### Your Contribution
+ 
+#### Supporting Evidence
+ 
+- [Link] - Description of what this demonstrates.
+ 
