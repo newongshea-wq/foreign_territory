@@ -7,6 +7,8 @@ const LEVEL_SCENE = preload("res://scenes/world_environment/level_template.tscn"
 @export var start_room_scene: PackedScene
 @export var boss_room_scene: PackedScene
 @export var room_scenes: Array[PackedScene] = []
+@export var floor2_room_scenes: Array[PackedScene] = []
+@export var floor3_room_scenes: Array[PackedScene] = []
 @export var normal_drop_chance: float = 0.025
 @export var elite_drop_chance: float = 0.18
 @export var relic_reward_share: float = 0.30
@@ -82,6 +84,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_L:
 			if director != null:
 				director.debug_advance_wave()
+		KEY_K:
+			GameData.reset_tutorials()
+			hud.show_message("Tutorials reset")
 		_:
 			return
 	get_viewport().set_input_as_handled()
@@ -161,18 +166,27 @@ func _on_pause_requested() -> void:
 func _restart_run() -> void:
 	_start_run(_endless_mode)
 
+# returns the room list for a floor, falling back to the floor 1 rooms
+func _rooms_for_floor(floor_number: int) -> Array[PackedScene]:
+	if floor_number == 2 and not floor2_room_scenes.is_empty():
+		return floor2_room_scenes
+	if floor_number == 3 and not floor3_room_scenes.is_empty():
+		return floor3_room_scenes
+	return room_scenes
 
 # loads a room beside the previous doorway without resetting the player to center
-func _load_room(room_index: int, exit_position: Vector2 = Vector2.ZERO, exit_direction: String = "right") -> void:
+func _load_room(room_index: int, exit_position: Vector2 = Vector2.ZERO, exit_direction: String = "right", floor_number: int = 1) -> void:
 	var room_scene: PackedScene = LEVEL_SCENE
 	if room_index == 0 and start_room_scene != null:
 		room_scene = start_room_scene
 	elif room_index == rooms_per_floor and boss_room_scene != null:
 		room_scene = boss_room_scene
-	elif room_index > 0 and not room_scenes.is_empty():
-		var scene_index := (room_index - 1) % room_scenes.size()
-		if room_scenes[scene_index] != null:
-			room_scene = room_scenes[scene_index]
+	elif room_index > 0:
+		var rooms := _rooms_for_floor(floor_number)
+		if not rooms.is_empty():
+			var scene_index := (room_index - 1) % rooms.size()
+			if rooms[scene_index] != null:
+				room_scene = rooms[scene_index]
 	var next_world := room_scene.instantiate() as Node2D
 	if next_world == null:
 		push_error("Room scene must have a Node2D root")
@@ -276,6 +290,7 @@ func _spawn_pickup(kind: String, spawn_position: Vector2) -> void:
 		return
 	var pickup := RewardPickup.new()
 	pickup.pickup_kind = kind
+	pickup.part_index = director.floor_number - 1
 	world.add_child(pickup)
 	pickup.global_position = spawn_position
 	pickup.collected.connect(_on_pickup_collected)
@@ -331,6 +346,12 @@ func _on_room_started(floor_number: int, room_number: int) -> void:
 	else:
 		hud.show_message("Floor %d, Room %d/%d" % [floor_number, room_number, director.rooms_per_floor])
 	world.call("set_exits_locked", _endless_mode or room_number != 0)
+	if not _endless_mode and room_number == 0:
+		hud.show_tutorial("controls",
+			"WASD / Arrows: move     SPACE: dash\nT: switch aim     E at the green door: next room",
+			"interact")
+	elif floor_number == 1 and room_number == 1:
+		hud.show_tutorial("combat", "You shoot the nearest enemy automatically.\nClear the room to open the doors.")
 
 
 # collects leftover rewards and applies room-clear relic effects
@@ -360,6 +381,7 @@ func _unlock_cleared_room() -> void:
 		return
 	if director.room_number == director.rooms_per_floor and ship_parts < director.floor_number:
 		hud.show_message("Collect the ship part to unlock the exit")
+		hud.show_tutorial("ship_part", "Bosses drop a ship part. Pick it up to unlock the exit.")
 		return
 	if max_floors > 0 and ship_parts >= max_floors and director.floor_number >= max_floors:
 		_finish_run(true)
@@ -367,6 +389,7 @@ func _unlock_cleared_room() -> void:
 	world.call("set_exits_locked", false)
 	if director.room_number != 0:
 		hud.show_message("Room clear! Press E at a green doorway")
+		hud.show_tutorial("room_clear", "Doors turn green when a room is clear. Press E next to one.", "interact")
 
 
 # responds to doorway interaction only after the current room is complete
@@ -386,9 +409,10 @@ func _on_room_change_requested(next_floor: int, next_room: int) -> void:
 
 # switches rooms without resetting the player's upgrades or relics
 func _enter_next_room(next_floor: int, next_room: int) -> void:
+	hud.clear_tutorials()
 	if _run_ended:
 		return
-	_load_room(next_room, _pending_exit_position, _pending_exit_direction)
+	_load_room(next_room, _pending_exit_position, _pending_exit_direction, next_floor)
 	director.begin_room(next_floor, next_room)
 	_transitioning = false
 

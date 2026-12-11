@@ -28,6 +28,7 @@ const SAVE_PATH = "user://foreign_territory_save.json"
 
 var currency: int = 0
 var purchased: Dictionary = {}
+var seen_tutorials: Dictionary = {}
 
 
 # loads permanent progression when the game starts
@@ -49,6 +50,9 @@ func load_data() -> void:
 	var levels = parsed.get("purchased", {})
 	if levels is Dictionary:
 		purchased = levels
+	var seen = parsed.get("seen_tutorials", {})
+	if seen is Dictionary:
+		seen_tutorials = seen
 	changed.emit()
 
 
@@ -58,7 +62,7 @@ func save_data() -> void:
 	if file == null:
 		push_warning("Could not save permanent progression")
 		return
-	file.store_string(JSON.stringify({"currency": currency, "purchased": purchased}))
+	file.store_string(JSON.stringify({"currency": currency, "purchased": purchased, "seen_tutorials": seen_tutorials}))
 
 
 # adds currency earned from elite or boss enemies
@@ -104,3 +108,22 @@ func reset_progress() -> void:
 	purchased.clear()
 	save_data()
 	changed.emit()
+
+
+# checks whether a tutorial hint was already shown
+func has_seen_tutorial(id: String) -> bool:
+	return seen_tutorials.has(id)
+
+
+# records a hint as shown so it never repeats
+func mark_tutorial_seen(id: String) -> void:
+	if id.is_empty() or seen_tutorials.has(id):
+		return
+	seen_tutorials[id] = true
+	save_data()
+
+
+# lets every hint show again
+func reset_tutorials() -> void:
+	seen_tutorials.clear()
+	save_data()

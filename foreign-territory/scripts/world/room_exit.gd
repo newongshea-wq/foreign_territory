@@ -3,13 +3,15 @@ class_name RoomExit
 
 signal entered(exit_door: RoomExit)
 
+const PORTAL_SCENE := preload("res://scenes/actors/portal.tscn") 
+
 @export_enum("right", "left", "up", "down") var direction: String = "right"
 @export var exit_width: float = 64.0
 
 var locked: bool = true
 var _player_nearby: bool = false
 var _used: bool = false
-
+var _sprite: AnimatedSprite2D 
 
 # creates a doorway trigger that stays sealed until the room is cleared
 func _ready() -> void:
@@ -23,6 +25,11 @@ func _ready() -> void:
 	add_child(collision)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	_sprite = PORTAL_SCENE.instantiate()  
+	if direction in ["up", "down"]:
+		_sprite.rotation = PI / 2.0  
+	add_child(_sprite)
+	_sprite.play("closed" if locked else "open") 
 	queue_redraw()
 
 
@@ -36,6 +43,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # draws a visible locked or open door in the placeholder layout
 func _draw() -> void:
+	if _sprite != null:
+		return
 	var color := Color(0.92, 0.26, 0.31) if locked else Color(0.32, 0.94, 0.56)
 	var size := Vector2(16.0, exit_width) if direction in ["left", "right"] else Vector2(exit_width, 16.0)
 	draw_rect(Rect2(-size / 2.0, size), color)
@@ -46,6 +55,8 @@ func _draw() -> void:
 func set_locked(value: bool) -> void:
 	locked = value
 	_used = false
+	if _sprite != null:
+		_sprite.play("closed" if locked else "open") 
 	queue_redraw()
 
 

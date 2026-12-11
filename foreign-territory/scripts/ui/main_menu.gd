@@ -8,6 +8,8 @@ const MENU_ZOOM := 2
 var _custom_open: bool = false
 var _custom_hard: bool = false
 var _shop_open: bool = false
+var _shop_scroll: ScrollContainer = null
+var _saved_scroll: int = 0
 
 
 # creates the title screen and keeps purchased upgrades up to date
@@ -24,6 +26,8 @@ func _fit_to_screen() -> void:
 
 # rebuilds the main menu or meta-upgrade shop after a purchase
 func _render() -> void:
+	if _shop_scroll != null and is_instance_valid(_shop_scroll):
+		_saved_scroll = _shop_scroll.scroll_vertical  # remember where the list was
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
@@ -61,6 +65,8 @@ func _render() -> void:
 		shop.add_theme_constant_override("separation", 8)
 		scroll.add_child(shop)
 		_build_shop(shop)
+		_shop_scroll = scroll
+		_restore_scroll.call_deferred(scroll)   		
 	else:
 		_add_label(layout, "ALIEN SURVIVAL | TOP-DOWN ROGUELITE", 27)
 		_add_button(layout, "EASY MODE", func() -> void:
@@ -128,6 +134,13 @@ func _confirm_reset() -> void:
 # purchases a permanent upgrade and refreshes the shop
 func _buy_upgrade(upgrade_id: String) -> void:
 	GameData.purchase_upgrade(upgrade_id)
+
+
+# puts the shop list back where it was after a purchase rebuilds the menu
+func _restore_scroll(scroll: ScrollContainer) -> void:
+	await get_tree().process_frame 
+	if is_instance_valid(scroll):
+		scroll.scroll_vertical = _saved_scroll
 
 
 # creates a consistently sized label for the menu

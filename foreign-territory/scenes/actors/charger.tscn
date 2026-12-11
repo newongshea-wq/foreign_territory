@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dh7dcdy8wvom5"]
+[gd_scene format=3 uid="uid://c2elehakeb1pf"]
 
 [ext_resource type="Texture2D" uid="uid://c0qjtx8xjgdah" path="res://assets/mobs/charger/MiniHorseMan.png" id="1_xc82y"]
 
@@ -227,6 +227,7 @@ animations = [{
 }]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1591518945]
-scale = Vector2(1.5, 1.5)
+position = Vector2(0, -6)
+scale = Vector2(1.7, 1.7)
 sprite_frames = SubResource("SpriteFrames_0udph")
 animation = &"attack"

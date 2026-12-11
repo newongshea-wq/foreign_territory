@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cfkmry6ssinun"]
+
+[ext_resource type="PackedScene" uid="uid://b50llmn6a5qo3" path="res://scenes/world_environment/level3_template.tscn" id="1_h7376"]
+
+[node name="LevelTemplate2" unique_id=580886146 instance=ExtResource("1_h7376")]
+
+[node name="Parallax2D" parent="." index="9" unique_id=1685364383]
+scroll_offset = Vector2(985, 23)
+
+[node name="Camera2D" parent="." index="10" unique_id=55884763]
+position = Vector2(985, 23)
+
+[node name="PointLight2D" parent="." index="12" unique_id=228061745]
+position = Vector2(985, 23)
+
+[node name="AudioStreamPlayer2D" parent="." index="13" unique_id=1856705463]
+position = Vector2(985, 23)
+
+[node name="BoundsGuide" parent="." index="14" unique_id=248962163]
+offset_left = 698.0
+offset_top = -174.0
+offset_right = 1312.0
+offset_bottom = 255.0
+
+[node name="ExitGuide" parent="." index="15" unique_id=1496947156]
+offset_left = 983.0
+offset_top = 239.0
+offset_right = 1070.0
+offset_bottom = 253.0
+
+[node name="PlayerSpawn" parent="." index="16" unique_id=143385067]
+position = Vector2(703, 50)

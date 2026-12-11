@@ -16,7 +16,7 @@ const ENEMY_POOLS = [
 	{
 		"normal": [
 			{"id": "rat", "name": "Rat", "kind": "melee"},
-			{"id": "downtown_thief", "name": "Downtown Thief", "kind": "ranged"},
+			{"id": "mage", "name": "Mage", "kind": "ranged"},
 		],
 		"boss": {"id": "rat_king", "name": "Rat King", "kind": "ranged"},
 	},
@@ -147,7 +147,7 @@ static func pick_enemy(floor_number: int, rank: String) -> Dictionary:
 	# Special enemies supplement the existing named floor pools.
 	var special_roll := randf()
 	if floor_number >= 3 and special_roll < 0.15:
-		return {"id": "sniper", "name": "Sniper", "kind": "sniper"}
+		return {"id": "sniper", "name": "Arch Mage", "kind": "sniper"}
 	if floor_number >= 2 and special_roll < (0.35 if floor_number >= 3 else 0.20):
 		return {"id": "charger", "name": "Charger", "kind": "charger"}
 	var normal_pool: Array = pool["normal"]

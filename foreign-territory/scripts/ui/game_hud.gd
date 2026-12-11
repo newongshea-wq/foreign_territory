@@ -13,6 +13,32 @@ const UI_PIXEL_SCALE := 4
 const OVERLAY_ZOOM := 1.7
 const HUD_ZOOM := 3
 
+const ICON_SHEET := preload("res://assets/UI/icons/skill_icons.png")  # your sprite sheet
+const ICON_CELL := 24  # pixel size of one icon
+
+# one specific icon per stat upgrade: Vector2i(column, row), counting from 0 at the top-left
+const ICONS := {
+	"damage": Vector2i(0, 4),
+	"speed": Vector2i(12, 2),
+	"health": Vector2i(5, 4),
+	"attack_speed": Vector2i(9, 2),
+	"shield": Vector2i(1, 4),
+	"crit_chance": Vector2i(6, 0),
+	"crit_damage": Vector2i(7, 0),
+	"luck": Vector2i(2, 4),
+	"dash_recharge": Vector2i(2, 0),
+	"area_radius": Vector2i(9, 4),
+	"status_potency": Vector2i(4,0)
+}
+
+# augmentations pick one from their archetype's set
+const ARCHETYPE_ICONS := {
+	"Scrap": [Vector2i(0, 6), Vector2i(1, 6), Vector2i(11, 0)],
+	"Engineering": [Vector2i(5, 6), Vector2i(10, 4), Vector2i(6 ,6)],
+	"Bio": [Vector2i(8, 2), Vector2i(2, 6), Vector2i(12, 6), Vector2i(6, 3)],
+	"Energy": [Vector2i(0, 2), Vector2i(6, 2), Vector2i(4, 6),],
+}
+
 var player: PlayerController
 var progression: RunProgression
 var director: WaveDirector
@@ -23,7 +49,6 @@ var _health_text: Label
 var _combat_stats: Label
 var _dash_bar: ProgressBar
 var _wave_status: Label
-var _resource_stats: Label
 var _archetype_stats: Label
 var _message: Label
 var _help: Label
@@ -33,7 +58,15 @@ var pause_menu_open: bool = false
 var _message_time: float = 0.0
 var _hearts: HBoxContainer  
 var _xp_bar: TextureProgressBar  
-
+var _xp_label: Label
+var _dash_label: Label
+var _dash_time_label: Label
+const TUTORIAL_TIME := 7.0
+var _tutorial_panel: PanelContainer
+var _tutorial_label: Label
+var _tutorial_queue: Array[Dictionary] = []
+var _tutorial_current: Dictionary = {}
+var _tutorial_time: float = 0.0
 
 # builds the gameplay HUD and controls that still work while paused
 func _ready() -> void:
@@ -45,7 +78,7 @@ func _ready() -> void:
 	add_child(canvas)
 
 	var left := VBoxContainer.new()
-	left.offset_left = 20
+	left.offset_left = 60
 	left.offset_top = 16
 	left.offset_right = 325
 	left.offset_bottom = 140
@@ -66,11 +99,19 @@ func _ready() -> void:
 	_xp_bar.stretch_margin_right = 1
 	_xp_bar.stretch_margin_top = 1
 	_xp_bar.stretch_margin_bottom = 1
-	_xp_bar.custom_minimum_size = Vector2(300.0, 1.0 * UI_PIXEL_SCALE)
+	_xp_bar.custom_minimum_size = Vector2(150.0, 1.5 * UI_PIXEL_SCALE)
 	_xp_bar.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_xp_bar.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_xp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	left.add_child(_xp_bar)
+	var xp_row := HBoxContainer.new()
+	xp_row.add_theme_constant_override("separation", 8)
+	xp_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	left.add_child(xp_row)
+	_xp_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	xp_row.add_child(_xp_bar)
+	_xp_label = Label.new()
+	_xp_label.add_theme_font_size_override("font_size", 9)
+	xp_row.add_child(_xp_label)
 
 
 	_status = Label.new()
@@ -78,13 +119,9 @@ func _ready() -> void:
 	left.add_child(_status)
 	_combat_stats = Label.new()
 	_combat_stats.add_theme_font_size_override("font_size", 9)
-	left.add_child(_combat_stats)
 	_wave_status = Label.new()
 	_wave_status.add_theme_font_size_override("font_size", 9)
 	left.add_child(_wave_status)
-	_resource_stats = Label.new()
-	_resource_stats.add_theme_font_size_override("font_size",  9)
-	left.add_child(_resource_stats)
 	_archetype_stats = Label.new()
 	_archetype_stats.add_theme_font_size_override("font_size", 9)
 	left.add_child(_archetype_stats)
@@ -93,7 +130,18 @@ func _ready() -> void:
 	_dash_bar.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_dash_bar.max_value = 100.0
 	_dash_bar.show_percentage = false
-	left.add_child(_dash_bar)
+	var dash_row := HBoxContainer.new()
+	dash_row.add_theme_constant_override("separation", 8)
+	dash_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	left.add_child(dash_row)
+	_dash_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_dash_time_label = Label.new()  
+	_dash_time_label.add_theme_font_size_override("font_size", 9)
+	dash_row.add_child(_dash_time_label)  
+	dash_row.add_child(_dash_bar)
+	_dash_label = Label.new()
+	_dash_label.add_theme_font_size_override("font_size", 9)
+	dash_row.add_child(_dash_label)
 	_message = Label.new()
 	_message.add_theme_font_size_override("font_size", 9)
 	_message.modulate = Color(1.0, 0.92, 0.62)
@@ -108,10 +156,26 @@ func _ready() -> void:
 	help.offset_left = 20 
 	help.offset_bottom = -16  
 	_help = help
+	
+	add_to_group("hud")
+	_tutorial_panel = PanelContainer.new()
+	_tutorial_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tutorial_panel.visible = false
+	canvas.add_child(_tutorial_panel)
+	_tutorial_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_tutorial_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_tutorial_panel.offset_top = 200
+	_tutorial_label = Label.new()
+	_tutorial_label.add_theme_font_size_override("font_size", 36)
+	_tutorial_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tutorial_panel.add_child(_tutorial_label)
 
 
 # handles pause controls and numbered reward selections
 func _input(event: InputEvent) -> void:
+	var tutorial_action: String = _tutorial_current.get("action", "")
+	if not tutorial_action.is_empty() and event.is_action_pressed(tutorial_action):
+		_tutorial_time = minf(_tutorial_time, 0.6)
 	if event.is_action_pressed("pause") and (pause_menu_open or _overlay == null):
 		pause_requested.emit()
 		get_viewport().set_input_as_handled()
@@ -137,35 +201,29 @@ func _process(delta: float) -> void:
 		_update_hearts(health.health, health.max_health)  
 		_xp_bar.max_value = progression.experience_required()  
 		_xp_bar.value = progression.experience
+		_xp_label.text = "LV %d  %d/%d" % [progression.level, progression.experience, progression.experience_required()] 
+		_dash_label.text = "DASHES %d/%d" % [player.dash_charges, player.max_dash_charges]  
+		_dash_time_label.text = "DASH %.2fs" % player.dash_cooldown 
 
 		_status.text = "Shield %.1f  Damage %.1f" % [
 			health.total_shield(), player.attack_damage
 		]
-		_combat_stats.text = "Crit %.1f%% (+%.0f%% damage)  Luck %.1f  Aim: %s" % [
-			player.crit_chance * 100.0, player.crit_damage * 100.0, player.luck,
+		_combat_stats.text = "Crit %.1f%% (+%.0f%% damage)  Aim: %s" % [
+			player.crit_chance * 100.0, player.crit_damage * 100.0,
 			"Cursor" if player.basic_attack.aimed_mode else "Auto"
 		]
+		_status.text += "   " + _combat_stats.text 
 		var part_count := 0
 		var part_goal := 5
 		if run_controller != null:
 			part_count = int(run_controller.get("ship_parts"))
 			part_goal = maxi(1, int(run_controller.get("max_floors")))
 		if director.endless_waves:
-			_wave_status.text = "Endless wave %d  Depth %d  Lv %d  XP %d/%d  Dashes %d/%d" % [
-				director.wave_number, director.floor_number, progression.level,
-				progression.experience, progression.experience_required(), player.dash_charges,
-				player.max_dash_charges
-			]
+			_wave_status.text = "Endless wave %d  Depth %d" % [director.wave_number, director.floor_number]
 		else:
-			_wave_status.text = "Floor %d  Room %d/%d  Parts %d/%d  Lv %d  XP %d/%d  Dashes %d/%d" % [
-				director.floor_number, director.room_number, director.rooms_per_floor, part_count,
-				part_goal, progression.level, progression.experience, progression.experience_required(),
-				player.dash_charges, player.max_dash_charges
-			]
-		_resource_stats.text = "Augments %d  Meta %d  Dash %.2fs  Area %.0f%%  Status %.0f%%" % [
-			progression.taken_relics.size(), GameData.currency, player.dash_cooldown,
-			player.area_radius * 100.0, player.status_potency * 100.0
-		]
+			_wave_status.text = "Floor %d  Room %d/%d  Parts %d/%d" % [
+				director.floor_number, director.room_number, director.rooms_per_floor, part_count, part_goal
+			]  
 		_archetype_stats.text = progression.get_rank_summary()
 		if player.relic_controller.armor_capacity > 0.0:
 			_archetype_stats.text += "  |  Armor %.1f/%.1f" % [player.relic_controller.armor_durability, player.relic_controller.armor_capacity]
@@ -175,6 +233,11 @@ func _process(delta: float) -> void:
 		_message_time -= delta
 		if _message_time <= 0.0:
 			_message.text = ""
+	
+	if not _tutorial_current.is_empty() and not get_tree().paused:
+		_tutorial_time -= delta
+		if _tutorial_time <= 0.0:
+			_show_next_tutorial()
 
 func _update_hearts(current: float, maximum: float) -> void:
 	var heart_count := ceili(maximum / HEALTH_PER_HEART)
@@ -215,6 +278,37 @@ func show_message(value: String) -> void:
 	_message_time = 3.0
 
 
+# queues a one-time hint; until_action closes it early when that input is pressed
+func show_tutorial(id: String, text: String, until_action: String = "") -> void:
+	if GameData.has_seen_tutorial(id) or _tutorial_current.get("id", "") == id:
+		return
+	for entry in _tutorial_queue:
+		if entry["id"] == id:
+			return
+	_tutorial_queue.append({"id": id, "text": text, "action": until_action})
+	if _tutorial_current.is_empty():
+		_show_next_tutorial()
+
+
+# displays the next queued hint, or hides the box when none are left
+func _show_next_tutorial() -> void:
+	if _tutorial_queue.is_empty():
+		_tutorial_current = {}
+		_tutorial_panel.visible = false
+		return
+	_tutorial_current = _tutorial_queue.pop_front()
+	GameData.mark_tutorial_seen(_tutorial_current["id"])
+	_tutorial_label.text = _tutorial_current["text"]
+	_tutorial_panel.visible = true
+	_tutorial_time = TUTORIAL_TIME
+	
+# drops hints that haven't been shown yet and closes the current one
+func clear_tutorials() -> void:
+	_tutorial_queue.clear()
+	_tutorial_current = {}
+	_tutorial_panel.visible = false
+
+
 # shows selectable upgrades or relics and pauses gameplay behind them
 func show_reward(kind: String, options: Array[Dictionary]) -> void:
 	_create_overlay()
@@ -251,14 +345,25 @@ func show_reward(kind: String, options: Array[Dictionary]) -> void:
 		if index < 9:
 			card_heading = "[%d] %s" % [index + 1, card_heading]
 		_add_card_label(content, card_heading, GameCatalog.archetype_color(archetype), 18)
-		var icon_placeholder := ColorRect.new()
-		icon_placeholder.color = Color(0.23, 0.28, 0.35, 0.7)
-		icon_placeholder.custom_minimum_size = Vector2(76.0, 76.0)
-		icon_placeholder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		icon_placeholder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		content.add_child(icon_placeholder)
+		var texture := _get_icon(entry)  # NEW
+		var icon: Control
+		if texture != null:
+			var picture := TextureRect.new()
+			picture.texture = texture
+			picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			icon = picture
+		else:
+			var placeholder := ColorRect.new()
+			placeholder.color = Color(0.23, 0.28, 0.35, 0.7)
+			icon = placeholder
+		icon.custom_minimum_size = Vector2(48.0, 48.0)  # 24px icon drawn at 2x
+		icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		content.add_child(icon)
 		_add_card_label(content, str(rarity_entry.get("name", "Common")), color, 27)
-		_add_card_label(content, str(entry["name"]), color, 27)
+		_add_card_label(content, str(entry["name"]), color, 18)
 		_add_card_label(content, str(entry["description"]), Color(0.9, 0.92, 0.96), 18)
 		if not archetype.is_empty():
 			_add_card_label(content, "%s +1 rank" % archetype, GameCatalog.archetype_color(archetype), 15)
@@ -267,6 +372,20 @@ func show_reward(kind: String, options: Array[Dictionary]) -> void:
 	reroll.disabled = progression.rerolls <= 0
 	reroll.pressed.connect(func() -> void: reroll_requested.emit())
 	layout.add_child(reroll)
+
+
+func _get_icon(entry: Dictionary) -> Texture2D:
+	var id := str(entry.get("id", ""))
+	var cell = ICONS.get(id)
+	if cell == null:
+		var choices: Array = ARCHETYPE_ICONS.get(str(entry.get("archetype", "")), [])
+		if choices.is_empty():
+			return null
+		cell = choices[absi(hash(id)) % choices.size()]  # same augmentation always gets the same icon
+	var atlas := AtlasTexture.new()
+	atlas.atlas = ICON_SHEET
+	atlas.region = Rect2(cell.x * (ICON_CELL), cell.y * (ICON_CELL), ICON_CELL, ICON_CELL)
+	return atlas
 
 
 # adds a centered non-interactive label inside a reward card
