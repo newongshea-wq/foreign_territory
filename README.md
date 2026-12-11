@@ -184,7 +184,7 @@ Health was previously shown as a bar, but now it is shown as hearts that fill in
 
 <img width="613" height="351" alt="Screenshot 2026-12-11 at 12 13 06 PM" src="https://github.com/user-attachments/assets/0cf60f37-b7e3-4dc3-b0af-b229bae8d654" />
 
-<img width="358" height="416" alt="Screenshot 2026-12-11 at 12 14 36 PM" src="https://github.com/user-attachments/assets/e99e8c39-3939-4ff7-a47c-bbf8902d38e8" />
+<img width="375" height="416" alt="Screenshot 2026-12-11 at 12 14 36 PM" src="https://github.com/user-attachments/assets/e99e8c39-3939-4ff7-a47c-bbf8902d38e8" />
 
 <img width="613" height="416" alt="Screenshot 2026-12-11 at 12 14 55 PM" src="https://github.com/user-attachments/assets/46910679-fc20-472a-adbc-6b0676a9d72b" />
 
