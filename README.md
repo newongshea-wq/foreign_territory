@@ -625,3 +625,109 @@ I designed and implemented the tutorial message system, including the message bo
 #### Supporting Evidence
  
 -  [Tutorial Commit](https://github.com/newongshea-wq/foreign_territory/commit/44d0bd4fb08e3fbdf3c59d04bee91d1c9591da0d) - All of the changes to create the tutorial system.
+
+## Xunye Nian
+ https://github.com/newongshea-wq/foreign_territory.git The branch I worked on is game_sound_procedural_content-design, I uploaded with sound implementation, hard mode, new shooting algorithm, new enemy type, and enemy behavior modifiaction, later new boss ability design, more sounds. 
+### Procedural Content Designer
+    My main responsibility was developing enemy spawning systems, enemy behaviors, difficulty progression, and boss mechanics. I focused on increasing gameplay variety and creating challenging combat encounters through different enemy types and difficulty-dependent behaviors.
+### Audio Programmer
+    My secondary responsibility was implementing the game's audio system, including sound effects for player and enemy abilities, background music, and automatic music transitions between the main menu, regular combat, and boss encounters.
+### Contributions outside of roles.
+    I implemented the testing mode that allowed us to test out the functionality of the enemies.
+### Enemy Behaviors and Enemy type. 
+    I adjusted the enemy spawn algorithm, implemented 2 additional enemy that spawns later in the game
+
+
+### Competency Claim: [Enemy AI, predictive shooting, difficult system, testing mode, sound implementation]
+
+**GitHub Username:xynian-bot**   
+ https://github.com/newongshea-wq/foreign_territory.git
+**Relevant Game System(s):Enemy AI, Predictive Shooting, dashing enemies, enemy skill design, Difficulty System**  
+
+#### Claim
+I am claiming partial competency in Artificial Intelligence through my development of enemy decision-making systems, predictive shooting, and state-based enemy behaviors in Foreign Territory.
+
+I designed and implemented two additional enemy types, the Hound(may have name change)-that dashes toward the player when they are in range, forcing the player to pay more attention to potential quick damage, and the Hunter(may have name change)-a extra long ranged sniping enemy that deals massive damage and have high precision, and expanded the behaviors of existing enemies to create more challenging and diverse combat encounters. 
+
+I also designed some abilities for the bosses, but some didn't make it in to the final version. 
+
+I also Claim competency in sound implementation, I simply downloaded sounds from the internet and added to the game. 
+#### Technical Approach
+
+
+Initially, enemies primarily followed the player or fired projectiles directly toward the player's current position. This made enemy attacks relatively predictable and allowed players to avoid projectiles by continuously moving in circles. 
+
+To address this problem, I implemented predictive shooting using the player's current velocity, distance from the enemy, and projectile speed to estimate the player's future position. This is implemented in the hard mode so player can both experience the difference in enemy AI. 
+
+The estimated projectile travel time is calculated by dividing the distance between the enemy and the player by the projectile speed. The player's velocity is then multiplied by this travel time and a prediction-strength parameter to estimate the target position.
+
+I used different prediction strengths for normal, elite, and boss enemies to provide different levels of accuracy. I also limited the prediction time to prevent excessive prediction at long distances.
+
+Enemy AI: 
+For the Hound(dasher) and Hunter(Arc Mage), I used finite state machines to organize their behaviors:
+
+The dasher approaches the player, prepares its attack, charges toward the player, and enters a recovery period, we once have a problem where the dasher would go out the map, but that was an easy fix by limiting the dasher inside the map and forcing it to move along the wall when dash into it. Hard mode would have a faster dash speed and lesser dash reload time
+
+The Arc Mage approaches its attack range, aims at the player, fires a high-speed projectile, and recovers before attacking again. they would aim at the player for a brief moment from a further distance and lauch a high speed projectile dealing massive damage
+
+Separating these behaviors into states allowed me to control attack timing, movement, and transitions independently.
+
+Difficulty and Game Settings:
+
+I also implemented difficulty-dependent behavior through the game's difficulty system, allowing Hard Mode enemies to have faster attacks, shorter preparation periods, and higher projectile speeds without requiring separate enemy classes.
+
+Relevant code:
+For the predictive attacks I have in enemy.gd, we have made multiple edits so I cant guarantee it would stay in the exact location, but the code is this
+var predicted_position: Vector2 = (
+    player.global_position
+    + player_velocity * travel_time * prediction_strength
+)
+and it would take effect in the hard mode
+if bool(GameData.setting("predict", GameData.is_hard_mode())):
+    _fire_projectile(_get_predictive_direction(bullet_speed), bullet_speed)
+
+Predictive Shooting, enemy.gd, line 275-394, focusing on claculating the potential location of the player in the next few second by the players speed and position. And fire a projectile that will meet the player if they stayed in the same movement style.  
+
+For the Charger, it is located in enemy.gd, the code ranges from 127-140, which is chargers speed, preparation time, hitbox, and cooldown. and on line 341-505, they are responsible for the chargers Ai, direction, charge execution, preventing going out the map, player hit, and animation. But I think the animation is implemented by our art designer. 
+
+For the ArcMage, the code ranges from 143-153, 346-347, and 512-584. 143-153 is responsible for the aiming time, travel speed, and the cooldown of the projectile, it can be modified, 
+
+Enemy Spawning
+I only build on top of this one, someone already has a enemy spawning system so I simply edited to be more reasonable difficulty, ofcourse the easy mode and hard mode have a slightly different spawning ratio. 
+
+For the sound part, I looked up some sites on google that offers free soundtracks to download, I simple searched the ones I could use and implemented in the game, for example the shooting sound would trigger whenever player shoots, and misic would play when player is at certain part of the game eg.main menu, or start game. 
+
+The sound tracks, either MP5 or WAV, it would need to be in a specific folder under audio files. I named it a specific name so the program can find it and run it. In Audio_manager.gd is where I implement the general code for the game, for example main menu music and in game background musics. For the sound effects, I simply implemented whenever that action is performed. 
+
+#### Development and Iteration
+
+We started of with only 1 mode, which is easy mode, only 2 type of common enemy, the ranged and melee, as time progresses we wanted to add more content into the game by adding 2 addition type of enemy that would make things difficult, which is dasher ther that would charge at the player at high speed dealing damage, and arcmage, sniper at the initial implementation, that would aim at the player before making a high speed projectile attack. And still it is too easy to beat, so I added a predictive shooting algorithm that forces the player to constantly make changes to their movement instead of just running in circles, and also increasing the stats of the enemy, this would become the hard mode.
+
+
+I encountered a problem where the dasher would go outside the map when the player is near the wall when it made the dash, its a interesting bug because all other characters cannot go beyond the map border, charger can and it can simply walk back into the map. Its a simple solution, I just added a algorithm where the dasher would continuously moving along side the wall until the dashing duration expires. 
+
+Other problems include background music not playing correctly, so I would have to look through the files and find the code that causes the problem and make a simple adjustment to have it play correctly. 
+
+#### Testing and Evaluation
+
+I know the implementation works when the game runs and the things I implemented appeared in the game. Considering my main role is content design and sound implementation, It worked reasonbly smooth.
+
+For testing I also added a mode in the game where we can pick a certain mob from a level and spawin it in a room, this we we don't have to spend time beating the game until reaching certain level to see if the changes we made take effect. 
+
+I confirmed that both new enemy types could spawn successfully. The testing mode also provides a controlled environment for evaluating the charger's charging behavior, the ArcMage's aiming behavior, and differences between difficulty modes.
+
+One limitation of my predictive shooting implementation is that it assumes the player's current velocity remains approximately constant. Sudden changes in movement direction can therefore cause enemies to miss their predicted targets. This is what I actually wanted, to force the player constantly changing movement to dodge the projectiles, thats the biggest difference between easy and hard mode
+
+Another Problem is where my laptop would experience a huge lagg as I progress in game, but that is the early stage of the game where the room is overwhelmed with mobs, I haven't had that problem in our latest version. 
+
+### Your Contribution
+
+My contribution focused on designing enemy behaviors, determining attack patterns, configuring difficulty-dependent parameters, integrating the behaviors with existing enemy systems, and testing gameplay.
+
+I used existing Godot functionality, including CharacterBody2D, Vector2 calculations, collision detection, and physics processing.
+
+I also used ChatGPT as a programming assistant for pseudo codes and debugging. My responsibilities included changing the enemy behavior, implementing new enemies, sound implementation, and  integrating the changes.
+
+#### Supporting Evidence
+
+In the github repository, under the branch game_sound_procedural_content-design is where I upload the files I changed. in the first upload I implemented 2 new enemies, a new shooting algorithm, and a hard mode with stronger enemies. On the second upload, I implemented some sounds for the game, a testing mode to test the mobs, some skill sets for the bosses, some made it into the final version. The Third upload I implemented more sounds. 
