@@ -168,8 +168,6 @@ I used Claude to explain the best merge workflow for Github Desktop and to help 
 I am claiming Mastery in Interaction Design for making significant adjustments to the HUD and UI, laying out the structure for 'level.template.tscn' and room scenes, and adjusting room exits to enhance the user experience. I also made sure that the pixel art and text stayed consistent for various screen sizes.
  
 #### Technical Approach
-
-
  
 #### Development and Iteration
  
