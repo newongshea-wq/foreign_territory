@@ -11,7 +11,7 @@ With limited equipment and no easy way home, the player must survive by salvagin
 
 ## Project Resources
  
-- [Web-playable version of our game](https://itch.io/)
+- [Web-playable version of our game](https://midnightnixs.itch.io/foreign-territory)
 - [Trailer](https://youtube.com/)
 - [Press Kit](https://app.notion.com/p/ForeignTerritory-Press-Kit-56c8032671b48287910301d916588ce9?source=copy_link)
 - [Proposal](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing)
@@ -157,10 +157,51 @@ I used Claude to explain the best merge workflow for Github Desktop and to help 
  - [mistake on duplicating folder](https://github.com/newongshea-wq/foreign_territory/commit/1a76240bcb1ec2db4279b3444ffe166e7b19745f) - Catching duplicate folder mistake and fixing the problem immediately
  - [Implementing mob assets after merging](https://github.com/newongshea-wq/foreign_territory/commit/336a4a4d175405bf192013d706e8f1ee71d5c842) - Testing enemy mechanics and implementing mob assets
 
-### Competency Claim: [Name of Competency] [Level]
+### Competency Claim: Interaction Design - Mastered
  
-**GitHub Username:**
-**Relevant Game System(s):**
+**GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
+
+**Relevant Game System(s):** 
+ 
+#### Claim
+ 
+#### Technical Approach
+ 
+#### Development and Iteration
+ 
+#### Testing and Evaluation
+ 
+#### Your Contribution
+ 
+#### Supporting Evidence
+ 
+- [Link] - Description of what this demonstrates.
+
+### Competency Claim: Interaction Design - Mastered
+ 
+**GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
+
+**Relevant Game System(s):** 
+ 
+#### Claim
+ 
+#### Technical Approach
+ 
+#### Development and Iteration
+ 
+#### Testing and Evaluation
+ 
+#### Your Contribution
+ 
+#### Supporting Evidence
+ 
+- [Link] - Description of what this demonstrates.
+
+### Competency Claim: Interaction Design - Mastered
+ 
+**GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
+
+**Relevant Game System(s):** 
  
 #### Claim
  
