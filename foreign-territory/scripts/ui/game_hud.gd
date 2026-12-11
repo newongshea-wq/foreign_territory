@@ -345,7 +345,7 @@ func show_reward(kind: String, options: Array[Dictionary]) -> void:
 		if index < 9:
 			card_heading = "[%d] %s" % [index + 1, card_heading]
 		_add_card_label(content, card_heading, GameCatalog.archetype_color(archetype), 18)
-		var texture := _get_icon(entry)  # NEW
+		var texture := _get_icon(entry)
 		var icon: Control
 		if texture != null:
 			var picture := TextureRect.new()
