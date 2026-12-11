@@ -121,7 +121,7 @@ I worked with Leonardo to develop the checkerboard grid tilemaps and artistic st
  
 ### Competency Claim: Versioning and Team Development - Developed
  
-**GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
+**GitHub Username:** [paulnguyendesigns](https://github.com/paulnguyendesigns)
 
 **Relevant Game System(s):** Art and asset integration (Git branching and merging), level scenes, player/enemy animation and attack integration
  
@@ -159,11 +159,13 @@ I used Claude to explain the best merge workflow for Github Desktop and to help 
 
 ### Competency Claim: Interaction Design - Mastered
  
-**GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
+**GitHub Username:** [paulnguyendesigns](https://github.com/paulnguyendesigns)
 
-**Relevant Game System(s):** Enemy animation, attack telegraphs
+**Relevant Game System(s):** HUD, level design, UI, room exits
  
 #### Claim
+
+I am claiming Mastery in Interaction Design for making significant adjustments to the HUD and UI, laying out the structure for 'level.template.tscn' and room scenes, and adjusting room exits to enhance the user experience.
  
 #### Technical Approach
  
@@ -177,9 +179,9 @@ I used Claude to explain the best merge workflow for Github Desktop and to help 
  
 - [Link] - Description of what this demonstrates.
 
-### Competency Claim: Interaction Design - Mastered
+### Competency Claim: Evaluation and Iteration - Mastered
  
-**GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
+**GitHub Username:** [paulnguyendesigns](https://github.com/paulnguyendesigns)
 
 **Relevant Game System(s):** 
  
@@ -197,9 +199,9 @@ I used Claude to explain the best merge workflow for Github Desktop and to help 
  
 - [Link] - Description of what this demonstrates.
 
-### Competency Claim: Interaction Design - Mastered
+### Competency Claim: Engine Usage - Mastered
  
-**GitHub Username:** [paulcnguyen12](https://github.com/paulcnguyen12)
+**GitHub Username:** [paulnguyendesigns](https://github.com/paulnguyendesigns)
 
 **Relevant Game System(s):** 
  
